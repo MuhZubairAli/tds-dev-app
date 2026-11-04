@@ -19,13 +19,6 @@
         <module name="TDS_Development.DatabaseSchemaGenerator.main" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="11">
-      <module name="TDS_Development.app" target="25" />
-      <module name="TDS_Development.Database" target="25" />
-      <module name="TDS_Development.FormBuilder" target="25" />
-      <module name="TDS_Development.GeoMap" target="25" />
-      <module name="TDS_Development.TDS" target="25" />
-      <module name="TDS_Development.Utils" target="25" />
-    </bytecodeTargetLevel>
+    <bytecodeTargetLevel target="11" />
   </component>
 </project>
