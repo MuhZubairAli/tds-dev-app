@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Training flavor: a different name, so it can be told apart from the production app. -->
+<resources>
+    <string name="app_name">TDS Development (Training)</string>
+</resources>

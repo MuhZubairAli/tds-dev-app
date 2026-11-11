@@ -26,6 +26,24 @@ android {
             }
         }
     }
+    // training: no login, dummy assignments (own app id, so it installs beside production)
+    // production: real login and assignments
+    flavorDimensions += "mode"
+    productFlavors {
+        create("training") {
+            dimension = "mode"
+            applicationIdSuffix = ".training"
+            buildConfigField("boolean", "TRAINING_MODE", "true")
+        }
+        create("production") {
+            dimension = "mode"
+            buildConfigField("boolean", "TRAINING_MODE", "false")
+        }
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

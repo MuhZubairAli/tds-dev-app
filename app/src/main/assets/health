@@ -1,0 +1,25 @@
+# Member health section labels. {:name} is the current member's name
+healthStatus=How would you rate the health of {:name}?
+healthStatus_1=Good
+healthStatus_2=Average
+healthStatus_3=Poor
+chronicIllness=Does {:name} have any chronic illness?
+chronicIllness_1=Yes
+chronicIllness_2=No
+illnessType=What type of chronic illness does {:name} have?
+illnessType_1=Diabetes
+illnessType_2=Blood pressure
+illnessType_3=Heart disease
+illnessType_4=Other
+doctorVisits=How many times did {:name} visit a doctor in the last 12 months?
+hospitalized=Was {:name} admitted to a hospital in the last 12 months?
+hospitalized_1=Yes
+hospitalized_2=No
+hospitalNights=How many nights in total did {:name} stay in hospital?
+smokes=Does {:name} smoke or use tobacco?
+smokes_1=Yes
+smokes_2=No
+disability=Does {:name} have any difficulty seeing, hearing or walking?
+disability_1=No difficulty
+disability_2=Some difficulty
+disability_3=A lot of difficulty

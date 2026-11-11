@@ -10,6 +10,16 @@ public class CustomApplication extends CustomApplicationBase {
     }
 
     @Override
+    protected boolean _isTrainingMode() {
+        return BuildConfig.TRAINING_MODE;
+    }
+
+    @Override
+    protected boolean _isDebugBuild() {
+        return BuildConfig.DEBUG;
+    }
+
+    @Override
     protected String _getApplicationVersion() {
         return "v1.0.0";
     }

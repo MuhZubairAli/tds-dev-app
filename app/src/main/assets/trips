@@ -1,0 +1,20 @@
+# Member trips section labels (one iteration per trip). {:name} is the current member's name
+destination=Where did {:name} travel to?
+purpose=What was the main purpose of the trip?
+purpose_1=Visiting family
+purpose_2=Work
+purpose_3=Health
+purpose_4=Other
+transport=What was the main means of transport?
+transport_1=Bus
+transport_2=Car
+transport_3=Train
+transport_4=Air
+transport_5=Other
+nights=How many nights did {:name} stay?
+companions=How many household members travelled with {:name}?
+cost=What was the total cost of the trip in rupees?
+satisfaction=How satisfied was {:name} with the trip?
+satisfaction_1=Satisfied
+satisfaction_2=Neutral
+satisfaction_3=Dissatisfied
