@@ -1,0 +1,11 @@
+# Labels of the section "Water & Sanitation". radio options = <index>_<code>
+toiletType=What type of toilet does the household use?
+toiletType_1=Flush
+toiletType_2=Pit latrine
+toiletType_3=No toilet
+toiletType_4=Other
+wasteDisposal=How is household waste disposed of?
+wasteDisposal_1=Collected
+wasteDisposal_2=Burned
+wasteDisposal_3=Dumped
+wasteDisposal_4=Other

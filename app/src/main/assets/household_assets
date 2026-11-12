@@ -1,0 +1,5 @@
+# Labels of the section "Assets". radio options = <index>_<code>
+vehicle=Does the household own a motor vehicle?
+vehicle_1=Yes
+vehicle_2=No
+mobilePhones=How many mobile phones does the household have?

@@ -1,0 +1,8 @@
+# Labels of the section "Income". radio options = <index>_<code>
+mainSource=What is the main source of income of the household?
+mainSource_1=Salary / wages
+mainSource_2=Business
+mainSource_3=Agriculture
+mainSource_4=Remittances
+mainSource_5=Other
+earners=How many household members earn an income?

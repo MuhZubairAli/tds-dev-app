@@ -1,0 +1,18 @@
+package pk.gov.pbs.tds_dev.extra;
+
+import android.text.InputType;
+
+import pk.gov.pbs.formbuilder.core.QuestionnaireMap;
+import pk.gov.pbs.formbuilder.validator.NaturalNumberValidator;
+
+/** Questions of the section "Income". Labels: {@code assets/income}. */
+public class IncomeMap extends QuestionnaireMap {
+    private static final int MAX_EARNERS = 50;
+
+    @Override
+    protected void initQuestions(QuestionnaireBuilder builder) throws Exception {
+        builder.rbi("mainSource").required().insert();
+        builder.kbi("earners").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_EARNERS)).insert();
+    }
+}

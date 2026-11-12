@@ -1,0 +1,5 @@
+# Labels of the section "Food Security". radio options = <index>_<code>
+mealsPerDay=How many meals does the household usually eat in a day?
+skippedMeals=In the last month, did anyone skip a meal because there was not enough food?
+skippedMeals_1=Yes
+skippedMeals_2=No

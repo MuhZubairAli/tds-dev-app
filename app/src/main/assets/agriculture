@@ -1,0 +1,5 @@
+# Labels of the section "Agriculture". radio options = <index>_<code>
+ownsLand=Does the household own agricultural land?
+ownsLand_1=Yes
+ownsLand_2=No
+livestock=How many livestock animals does the household own?

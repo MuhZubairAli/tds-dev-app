@@ -1,0 +1,7 @@
+# Labels of the section "Energy". radio options = <index>_<code>
+lighting=What is the main source of lighting?
+lighting_1=Electricity (grid)
+lighting_2=Solar
+lighting_3=Kerosene / gas lamp
+lighting_4=Other
+supplyHours=For how many hours a day is electricity available?

@@ -1,0 +1,5 @@
+# Labels of the section "Migration". radio options = <index>_<code>
+movedAway=Did any member move away from the household in the last 12 months?
+movedAway_1=Yes
+movedAway_2=No
+movedCount=How many members moved away?
