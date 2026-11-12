@@ -1,0 +1,118 @@
+[
+  {
+    "questionVariables": [
+      "h_trip"
+    ],
+    "questionType": "Header",
+    "questionStatement": "Trip details"
+  },
+  {
+    "questionVariables": [
+      "destination"
+    ],
+    "questionType": "KBI",
+    "questionStatement": "Where did {:name} travel to?",
+    "questionParameters": {
+      "InputType": "TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_CAP_WORDS"
+    },
+    "validationRules": {
+      "Validator": "required"
+    }
+  },
+  {
+    "questionVariables": [
+      "purpose"
+    ],
+    "questionType": "RBI",
+    "questionStatement": "What was the main purpose of the trip?",
+    "questionOptions": [
+      "Visiting family",
+      "Work",
+      "Health",
+      "Other"
+    ],
+    "questionParameters": {
+      "ColumnCount": "NONE"
+    },
+    "validationRules": {
+      "Validator": "required"
+    }
+  },
+  {
+    "questionVariables": [
+      "transport"
+    ],
+    "questionType": "RBI",
+    "questionStatement": "What was the main means of transport?",
+    "questionOptions": [
+      "Bus",
+      "Car",
+      "Train",
+      "Air",
+      "Other"
+    ],
+    "questionParameters": {
+      "ColumnCount": "NONE"
+    },
+    "validationRules": {
+      "Validator": "required"
+    }
+  },
+  {
+    "questionVariables": [
+      "nights"
+    ],
+    "questionType": "KBI",
+    "questionStatement": "How many nights did {:name} stay?",
+    "questionParameters": {
+      "InputType": "TYPE_CLASS_NUMBER"
+    },
+    "validationRules": {
+      "Validator": "natural:0:365"
+    }
+  },
+  {
+    "questionVariables": [
+      "companions"
+    ],
+    "questionType": "KBI",
+    "questionStatement": "How many household members travelled with {:name}?",
+    "questionParameters": {
+      "InputType": "TYPE_CLASS_NUMBER"
+    },
+    "validationRules": {
+      "Validator": "natural:0:50"
+    }
+  },
+  {
+    "questionVariables": [
+      "cost"
+    ],
+    "questionType": "KBI",
+    "questionStatement": "What was the total cost of the trip in rupees?",
+    "questionParameters": {
+      "InputType": "TYPE_CLASS_NUMBER"
+    },
+    "validationRules": {
+      "Validator": "natural:0:10000000"
+    }
+  },
+  {
+    "questionVariables": [
+      "satisfaction"
+    ],
+    "questionType": "RBI",
+    "questionStatement": "How satisfied was {:name} with the trip?",
+    "questionOptions": [
+      "Satisfied",
+      "Neutral",
+      "Dissatisfied"
+    ],
+    "questionParameters": {
+      "ColumnCount": "NONE"
+    },
+    "validationRules": {
+      "Validator": "required"
+    }
+  }
+]
