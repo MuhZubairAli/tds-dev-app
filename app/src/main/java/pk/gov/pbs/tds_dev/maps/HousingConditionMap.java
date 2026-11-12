@@ -5,7 +5,6 @@ import android.text.InputType;
 import pk.gov.pbs.formbuilder.core.QuestionnaireMap;
 import pk.gov.pbs.formbuilder.meta.ColumnCount;
 import pk.gov.pbs.formbuilder.validator.NaturalNumberValidator;
-import pk.gov.pbs.formbuilder.validator.RequiredValidator;
 
 /** Questions of the housing section. Labels: {@code assets/housing}. */
 public class HousingConditionMap extends QuestionnaireMap {
@@ -14,15 +13,15 @@ public class HousingConditionMap extends QuestionnaireMap {
 
     @Override
     protected void initQuestions(QuestionnaireBuilder builder) throws Exception {
-        builder.insertQuestion(builder.makeRBI("dwellingType", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("ownership", new RequiredValidator()));
-        builder.insertQuestion(builder.makeKBI("rooms", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(1, MAX_ROOMS)));
-        builder.insertQuestion(builder.makeRBI("roofMaterial", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("drinkingWater", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("cookingFuel", new RequiredValidator()));
-        builder.insertQuestion(builder.makeKBI("toilets", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(0, MAX_TOILETS)));
-        builder.insertQuestion(builder.makeMultiColCBI("facility", ColumnCount.DOUBLE, new RequiredValidator()));
+        builder.rbi("dwellingType").required().insert();
+        builder.rbi("ownership").required().insert();
+        builder.kbi("rooms").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(1, MAX_ROOMS)).insert();
+        builder.rbi("roofMaterial").required().insert();
+        builder.rbi("drinkingWater").required().insert();
+        builder.rbi("cookingFuel").required().insert();
+        builder.kbi("toilets").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_TOILETS)).insert();
+        builder.cbi("facility").columnCount(ColumnCount.DOUBLE).required().insert();
     }
 }

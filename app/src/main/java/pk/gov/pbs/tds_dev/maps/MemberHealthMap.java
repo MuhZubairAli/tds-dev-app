@@ -4,7 +4,6 @@ import android.text.InputType;
 
 import pk.gov.pbs.formbuilder.core.QuestionnaireMap;
 import pk.gov.pbs.formbuilder.validator.NaturalNumberValidator;
-import pk.gov.pbs.formbuilder.validator.RequiredValidator;
 
 /**
  * Questions of the member health section. Labels: {@code assets/health}.
@@ -17,17 +16,17 @@ public class MemberHealthMap extends QuestionnaireMap {
 
     @Override
     protected void initQuestions(QuestionnaireBuilder builder) throws Exception {
-        builder.insertQuestion(builder.makeRBI("healthStatus", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("chronicIllness", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("illnessType", new RequiredValidator()))
+        builder.rbi("healthStatus").required().insert();
+        builder.rbi("chronicIllness").required().insert();
+        builder.rbi("illnessType").required().insert()
                 .setConditions(MapConditions.askOnlyIfYes("chronicIllness"));
-        builder.insertQuestion(builder.makeKBI("doctorVisits", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(0, MAX_DOCTOR_VISITS)));
-        builder.insertQuestion(builder.makeRBI("hospitalized", new RequiredValidator()));
-        builder.insertQuestion(builder.makeKBI("hospitalNights", InputType.TYPE_CLASS_NUMBER,
-                        new NaturalNumberValidator(1, MAX_HOSPITAL_NIGHTS)))
+        builder.kbi("doctorVisits").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_DOCTOR_VISITS)).insert();
+        builder.rbi("hospitalized").required().insert();
+        builder.kbi("hospitalNights").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(1, MAX_HOSPITAL_NIGHTS)).insert()
                 .setConditions(MapConditions.askOnlyIfYes("hospitalized"));
-        builder.insertQuestion(builder.makeRBI("smokes", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("disability", new RequiredValidator()));
+        builder.rbi("smokes").required().insert();
+        builder.rbi("disability").required().insert();
     }
 }

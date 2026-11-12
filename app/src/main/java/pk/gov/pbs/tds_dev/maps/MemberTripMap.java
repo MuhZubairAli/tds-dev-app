@@ -4,7 +4,6 @@ import android.text.InputType;
 
 import pk.gov.pbs.formbuilder.core.QuestionnaireMap;
 import pk.gov.pbs.formbuilder.validator.NaturalNumberValidator;
-import pk.gov.pbs.formbuilder.validator.RequiredValidator;
 
 /** Questions of the member trips section (one iteration per trip). Labels: {@code assets/trips}. */
 public class MemberTripMap extends QuestionnaireMap {
@@ -14,16 +13,16 @@ public class MemberTripMap extends QuestionnaireMap {
 
     @Override
     protected void initQuestions(QuestionnaireBuilder builder) throws Exception {
-        builder.insertQuestion(builder.makeKBI("destination",
-                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("purpose", new RequiredValidator()));
-        builder.insertQuestion(builder.makeRBI("transport", new RequiredValidator()));
-        builder.insertQuestion(builder.makeKBI("nights", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(0, MAX_NIGHTS)));
-        builder.insertQuestion(builder.makeKBI("companions", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(0, MAX_COMPANIONS)));
-        builder.insertQuestion(builder.makeKBI("cost", InputType.TYPE_CLASS_NUMBER,
-                new NaturalNumberValidator(0, MAX_COST)));
-        builder.insertQuestion(builder.makeRBI("satisfaction", new RequiredValidator()));
+        builder.kbi("destination").inputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS)
+                .required().insert();
+        builder.rbi("purpose").required().insert();
+        builder.rbi("transport").required().insert();
+        builder.kbi("nights").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_NIGHTS)).insert();
+        builder.kbi("companions").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_COMPANIONS)).insert();
+        builder.kbi("cost").inputType(InputType.TYPE_CLASS_NUMBER)
+                .validator(new NaturalNumberValidator(0, MAX_COST)).insert();
+        builder.rbi("satisfaction").required().insert();
     }
 }
