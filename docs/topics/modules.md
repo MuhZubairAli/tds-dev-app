@@ -13,6 +13,9 @@ packages: `CLAUDE.md`.
   on a crash (confirmed answers only) (§10.1, §11.6) *(T80)*.
 - Members: roster = every member not deleted; other sections = roster entry completed and not deleted
   (`MemberRules`, FormBuilder) *(T80)*.
+- Row status (`Table.status`, every model): 0 = deleted, 1 = active, 11 = changed after it was synced (must be
+  synced again; `updateStoreSectionModel` sets it when `sid > 0`), 100 = copied from another tablet. A row is
+  synced when `sid` (the server's id, returned when the server confirms the insert) is not null (user, 2026-12-15).
 - Database: reflection-based ORM; Room vs custom ORM is a Phase 4 decision.
 - GeoMap: osmdroid; offline map archives, else OpenStreetMap online tiles (Mapbox removed 2026-12-15) *(built)*.
 - TDS: activities (login, main menu, listing, sections, sync); `JsonBasedQuestionnaireMap` reads `docs/JSON_FORM_FORMAT.md`.
@@ -24,3 +27,4 @@ packages: `CLAUDE.md`.
 - 2026-12-15: created.
 - 2026-12-15: question buttons and key focus (§10.4).
 - 2026-12-15: saving and member listing rules.
+- 2026-12-15: row status values and `sid` (user).

@@ -5,3 +5,4 @@
 - 2026-12-15: enumerators collect data section by section; the next section opening the first unfinished member is fine (10.3 by design) [open-work]
 - 2026-12-15: outside the roster, a member appears only if the roster entry is completed and not deleted [modules]
 - 2026-12-15: crash save keeps confirmed answers only (option A); save after every confirmed answer approved [open-work]
+- 2026-12-15: status 11 = entry needs re-sync; a row is synced when `sid` (server insert id) is not null [modules]

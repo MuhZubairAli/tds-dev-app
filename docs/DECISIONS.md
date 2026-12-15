@@ -16,7 +16,7 @@ One entry per significant decision: what was decided, why, and what it affects. 
 3. Members: the roster lists every member who is not deleted; every other section (member lists,
    member spinner, `HouseholdMembersSpinnerInput`) lists only members whose roster entry is
    completed and who are not deleted (`MemberRules`). "Not deleted" is `status != 0`: a member
-   updated after a sync (status 11) stays listed (before, `status == 1` dropped such members).
+   changed after it was synced (status 11, must be synced again) stays listed (before, `status == 1` dropped such members).
 
 **Why.** Audit §11.6: the crash save failed after a second crash and never runs on an ANR.
 
