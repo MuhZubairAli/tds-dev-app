@@ -1,0 +1,1708 @@
+{
+  "formatVersion": 1,
+  "sections": [
+    {
+      "id": "Inputs",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.inputs.AllInputs",
+      "questions": [
+        {
+          "questionVariables": [
+            "hSingular"
+          ],
+          "questionType": "Header",
+          "questionStatement": "Singular inputs"
+        },
+        {
+          "questionVariables": [
+            "kbi"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "(S1) KeyboardInput: what is your name?",
+          "questionHintStatement": "Any text",
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "rbi"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "(S2) RadioInput, option 4 is a SpecifiableRadioInput: how do you travel to work?",
+          "questionOptions": [
+            "Walk",
+            "Bus",
+            "Car",
+            "Other (specify)"
+          ],
+          "questionParameters": {
+            "Specifiable": "4=inputs.rbi"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "cbi"
+          ],
+          "questionType": "CBI",
+          "questionStatement": "(S3) CheckInput, box 4 is a SpecifiableCheckInput: which devices do you own?",
+          "questionOptions": [
+            "Mobile phone",
+            "Computer",
+            "Television",
+            "Other (specify)"
+          ],
+          "questionParameters": {
+            "ColumnCount": "DOUBLE",
+            "Specifiable": "4=inputs.cbi"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "spi"
+          ],
+          "questionType": "SPI",
+          "questionStatement": "(S4) SpinnerInput: which season do you like most?",
+          "questionOptions": [
+            "Spring",
+            "Summer",
+            "Autumn",
+            "Winter"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "member"
+          ],
+          "questionType": "MSI",
+          "questionStatement": "(S5) HouseholdMembersSpinnerInput: who answers the questions?",
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "annex"
+          ],
+          "questionType": "Annex",
+          "questionStatement": "(S6) AnnexInput: what is your favourite colour? (code list)",
+          "questionParameters": {
+            "DatumIdentifier": "tds_dev_colors"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "ackbi"
+          ],
+          "questionType": "ACKBI",
+          "questionStatement": "(S7) AutoCompleteKeyboardInput: which city were you born in? (earlier answers are suggested)",
+          "questionParameters": {
+            "DatumIdentifier": "{\"section\":\"inputs\",\"column\":\"ackbi\"}"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "date"
+          ],
+          "questionType": "DI",
+          "questionStatement": "(S8) DateInput: what is your date of birth?",
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "rating",
+            "rating1"
+          ],
+          "questionType": "RatingBar",
+          "questionStatement": "(S9) RatingBarInput: how satisfied are you with your house?",
+          "questionOptions": [
+            "Very poor",
+            "Poor",
+            "Average",
+            "Good",
+            "Excellent"
+          ],
+          "questionParameters": {
+            "RatingLabel": "Satisfaction"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "hGroup"
+          ],
+          "questionType": "Header",
+          "questionStatement": "Group inputs"
+        },
+        {
+          "questionVariables": [
+            "g1"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G1) GroupInputKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gKbi"
+              ],
+              "questionType": "KBI",
+              "questionStatement": "What is your father's name?",
+              "questionHintStatement": "Any text",
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g2"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G2) GroupInputRBI, option 4 specifiable",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gRbi"
+              ],
+              "questionType": "RBI",
+              "questionStatement": "Main source of drinking water",
+              "questionOptions": [
+                "Tap",
+                "Hand pump",
+                "Well",
+                "Other (specify)"
+              ],
+              "questionParameters": {
+                "ColumnCount": "DOUBLE",
+                "Specifiable": "4=inputs.gRbi"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g3"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G3) GroupInputCBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gCbi"
+              ],
+              "questionType": "CBI",
+              "questionStatement": "Which meals did you eat yesterday?",
+              "questionOptions": [
+                "Breakfast",
+                "Lunch",
+                "Dinner"
+              ],
+              "questionParameters": {
+                "ColumnCount": "TRIPLE"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g4"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G4) GroupInputSPI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gSpi"
+              ],
+              "questionType": "SPI",
+              "questionStatement": "Province",
+              "questionOptions": [
+                "Punjab",
+                "Sindh",
+                "Khyber Pakhtunkhwa",
+                "Balochistan"
+              ],
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g5"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G5) GroupInputSPI3x",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gSpi3"
+              ],
+              "questionType": "SPI3x",
+              "questionStatement": "Rank your three favourite fruits",
+              "subQuestions": [
+                {
+                  "questionVariables": [
+                    "gSpi3a"
+                  ],
+                  "questionType": "SPI",
+                  "questionStatement": "First",
+                  "questionOptions": [
+                    "Mango",
+                    "Apple",
+                    "Banana"
+                  ]
+                },
+                {
+                  "questionVariables": [
+                    "gSpi3b"
+                  ],
+                  "questionType": "SPI",
+                  "questionStatement": "Second",
+                  "questionOptions": [
+                    "Mango",
+                    "Apple",
+                    "Banana"
+                  ]
+                },
+                {
+                  "questionVariables": [
+                    "gSpi3c"
+                  ],
+                  "questionType": "SPI",
+                  "questionStatement": "Third",
+                  "questionOptions": [
+                    "Mango",
+                    "Apple",
+                    "Banana"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g6"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G6) GroupInputDate",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gDate"
+              ],
+              "questionType": "DI",
+              "questionStatement": "Date of the interview",
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g7"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G7) GroupInputAnnex",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gAnnex"
+              ],
+              "questionType": "Annex",
+              "questionStatement": "Colour of the main door (code list)",
+              "questionParameters": {
+                "DatumIdentifier": "tds_dev_colors"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g8"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G8) GroupInputAutoCompleteKeyboard",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gAckbi"
+              ],
+              "questionType": "ACKBI",
+              "questionStatement": "Name of your school (earlier answers are suggested)",
+              "questionParameters": {
+                "DatumIdentifier": "{\"section\":\"inputs\",\"column\":\"gAckbi\"}"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g9"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G9) GroupInputButtonedKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gBtnKbi"
+              ],
+              "questionType": "ButtonedKBI",
+              "questionStatement": "Monthly rent (the button writes 98, don't know)",
+              "questionHintStatement": "Rupees",
+              "questionOptions": [
+                "Don't know"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER",
+                "ButtonValues": "98"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g10"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G10) GroupInputCheckedKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gCkbi"
+              ],
+              "questionType": "CheckedKBI",
+              "questionStatement": "Owns a motorcycle; how many?",
+              "questionHintStatement": "Number",
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g11"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G11) GroupInputCheckedKBI_SPI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gCkbiSpi"
+              ],
+              "questionType": "CheckedKBI_SPI",
+              "questionStatement": "Owns livestock; how many, and which kind?",
+              "questionHintStatement": "Number",
+              "questionOptions": [
+                "Cows",
+                "Goats",
+                "Buffaloes"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g12"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G12) GroupInputDualKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gDual"
+              ],
+              "questionType": "DualKBI",
+              "questionStatement": "Members of the household",
+              "questionOptions": [
+                "Males",
+                "Females"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g13"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G13) GroupInputDoubleDualKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gDDual"
+              ],
+              "questionType": "DoubleDualKBI",
+              "questionStatement": "Children at school",
+              "questionOptions": [
+                "Boys",
+                "Girls"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER",
+                "SubLabels": "Primary|Secondary"
+              },
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g14"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G14) GroupInputKBI2x",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gKbi2x"
+              ],
+              "questionType": "KBI2x",
+              "questionStatement": "Time of the interview",
+              "questionOptions": [
+                "Hours",
+                "Minutes"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g15"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G15) GroupInputKBI3x",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gKbi3x"
+              ],
+              "questionType": "KBI3x",
+              "questionStatement": "Size of the plot",
+              "questionOptions": [
+                "Acres",
+                "Kanals",
+                "Marlas"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g16"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G16) GroupInputRatingBar",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gRating"
+              ],
+              "questionType": "RatingBar",
+              "questionStatement": "How safe is your neighbourhood?",
+              "questionOptions": [
+                "Unsafe",
+                "Fairly safe",
+                "Safe"
+              ],
+              "validationRules": {
+                "Validator": "required"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g17"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G17) GroupInputChecked",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gChecked"
+              ],
+              "questionType": "Checked",
+              "questionStatement": "Has a bank account",
+              "subQuestions": [
+                {
+                  "questionVariables": [
+                    "gCheckedQty"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "How many accounts?",
+                  "questionParameters": {
+                    "InputType": "TYPE_CLASS_NUMBER"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g18"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G18) GroupInputRadioChecked, sub-inputs per option",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gRadioChecked"
+              ],
+              "questionType": "RadioChecked",
+              "questionStatement": "Did anyone in the household fall ill last month?",
+              "questionOptions": [
+                "Yes",
+                "No, nobody fell ill",
+                "Don't know",
+                "Refused"
+              ],
+              "questionParameters": {
+                "ColumnCount": "DOUBLE"
+              },
+              "validationRules": {
+                "Validator": "required"
+              },
+              "subQuestions": [
+                {
+                  "questionVariables": [
+                    "gRadioCheckedQty"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "(Option 1) How many members?",
+                  "questionParameters": {
+                    "InputType": "TYPE_CLASS_NUMBER",
+                    "ShownWhen": "1"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                },
+                {
+                  "questionVariables": [
+                    "gRadioCheckedCare"
+                  ],
+                  "questionType": "RBI",
+                  "questionStatement": "(Option 1) Did they see a doctor?",
+                  "questionOptions": [
+                    "Yes",
+                    "No"
+                  ],
+                  "questionParameters": {
+                    "ColumnCount": "DOUBLE",
+                    "ShownWhen": "1"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                },
+                {
+                  "questionVariables": [
+                    "gRadioCheckedWhy"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "(Options 2 and 3) Any remarks?",
+                  "questionParameters": {
+                    "ShownWhen": "2,3"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g19"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G19) GroupInputChecked with SGExpenditureKBI4x",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gExp4"
+              ],
+              "questionType": "ExpenditureKBI4x",
+              "questionStatement": "Wheat flour",
+              "questionOptions": [
+                "kg",
+                "Rs",
+                "kg",
+                "Rs"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER",
+                "Titles": "Paid quantity|Paid value|Unpaid quantity|Unpaid value"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g20"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G20) GroupInputChecked with SGExpenditureKBI8x",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gExp8"
+              ],
+              "questionType": "ExpenditureKBI8x",
+              "questionStatement": "Rice",
+              "questionOptions": [
+                "Quantity",
+                "Value",
+                "Quantity",
+                "Value",
+                "Quantity",
+                "Value",
+                "Quantity",
+                "Value"
+              ],
+              "questionParameters": {
+                "InputType": "TYPE_CLASS_NUMBER",
+                "Titles": "Purchased|Own produce|Gifts"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g21"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G21) GroupInputGridKBI",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gGrid",
+                "gGrid1",
+                "gGrid2",
+                "gGrid3",
+                "gGrid4"
+              ],
+              "questionType": "GridKBI",
+              "questionStatement": "Rooms by use",
+              "questionOptions": [
+                "Bedrooms",
+                "Kitchens",
+                "Bathrooms",
+                "Other rooms"
+              ],
+              "questionParameters": {
+                "ColumnCount": "DOUBLE",
+                "InputType": "TYPE_CLASS_NUMBER"
+              }
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "g22"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G22) GroupInputSection",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gSection"
+              ],
+              "questionType": "Section",
+              "questionStatement": "Head of the household",
+              "subQuestions": [
+                {
+                  "questionVariables": [
+                    "gSectionName"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "Name",
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                },
+                {
+                  "questionVariables": [
+                    "gSectionSex"
+                  ],
+                  "questionType": "RBI",
+                  "questionStatement": "Sex",
+                  "questionOptions": [
+                    "Male",
+                    "Female"
+                  ],
+                  "questionParameters": {
+                    "ColumnCount": "DOUBLE"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "hNoAnswer"
+          ],
+          "questionType": "Header",
+          "questionStatement": "Inputs that collect no answer"
+        },
+        {
+          "questionVariables": [
+            "data"
+          ],
+          "questionType": "Data",
+          "questionStatement": "(S10) DataInput: value shown, not asked",
+          "questionOptions": [
+            "One",
+            "Two"
+          ],
+          "questionParameters": {
+            "Value": "2"
+          }
+        },
+        {
+          "questionVariables": [
+            "g23"
+          ],
+          "questionType": "GI",
+          "questionStatement": "(G23) GroupInputGridData",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "gGridData",
+                "gGridDataA",
+                "gGridDataB"
+              ],
+              "questionType": "GridData",
+              "questionStatement": "Values shown, not asked",
+              "questionOptions": [
+                "Value A",
+                "Value B"
+              ],
+              "questionParameters": {
+                "ColumnCount": "DOUBLE",
+                "Values": "2|2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Roster",
+      "type": "roster",
+      "model": "pk.gov.pbs.tds_dev.models.HouseholdRoster",
+      "questions": [
+        {
+          "questionVariables": [
+            "name"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "What is the name of the household member?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_CAP_WORDS"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "relation"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the relationship of {:name} to the head of the household?",
+          "questionOptions": [
+            "Head",
+            "Spouse",
+            "Son / Daughter",
+            "Grandchild",
+            "Father / Mother",
+            "Brother / Sister",
+            "Nephew / Niece",
+            "Son / Daughter in-law",
+            "Brother / Sister in-law",
+            "Father / Mother in-law",
+            "Other relative",
+            "Servant and relatives",
+            "Other"
+          ],
+          "questionParameters": {
+            "ColumnCount": "DOUBLE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "gender"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the gender of {:name}?",
+          "questionOptions": [
+            "Male",
+            "Female",
+            "Transgender"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "age"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "What is the age of {:name} in completed years?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:120"
+          }
+        },
+        {
+          "questionVariables": [
+            "marital"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the marital status of {:name}?",
+          "questionOptions": [
+            "Never married",
+            "Married",
+            "Widowed",
+            "Divorced"
+          ],
+          "questionParameters": {
+            "ColumnCount": "DOUBLE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "education"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the highest level of education completed by {:name}?",
+          "questionOptions": [
+            "No formal education",
+            "Primary",
+            "Middle",
+            "Matric",
+            "Intermediate",
+            "Graduate or above"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "employed"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Did {:name} do any work for pay or profit in the last month?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "questionParameters": {
+            "Jumps": "2:END"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "occupation"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "What is the main occupation of {:name}?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_CAP_SENTENCES"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Housing",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.models.HousingCondition",
+      "questions": [
+        {
+          "questionVariables": [
+            "dwellingType"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What type of dwelling does the household live in?",
+          "questionOptions": [
+            "Independent house",
+            "Apartment / flat",
+            "Part of a house",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "ownership"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the ownership status of the dwelling?",
+          "questionOptions": [
+            "Owned",
+            "Rented",
+            "Rent free",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "rooms"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many rooms does the household use?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:1:50"
+          }
+        },
+        {
+          "questionVariables": [
+            "roofMaterial"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the main material of the roof?",
+          "questionOptions": [
+            "Concrete (RCC)",
+            "Iron sheets",
+            "Wood / bamboo",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "drinkingWater"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the main source of drinking water?",
+          "questionOptions": [
+            "Piped water",
+            "Hand pump",
+            "Motor pump",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "cookingFuel"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the main fuel used for cooking?",
+          "questionOptions": [
+            "Natural gas",
+            "LPG cylinder",
+            "Firewood",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "toilets"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many toilets does the household have?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:20"
+          }
+        },
+        {
+          "questionVariables": [
+            "facility"
+          ],
+          "questionType": "CBI",
+          "questionStatement": "Which facilities does the household have?",
+          "questionOptions": [
+            "Electricity",
+            "Gas",
+            "Internet",
+            "Toilet"
+          ],
+          "questionParameters": {
+            "ColumnCount": "DOUBLE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Health",
+      "type": "member",
+      "model": "pk.gov.pbs.tds_dev.models.MemberHealth",
+      "questions": [
+        {
+          "questionVariables": [
+            "healthStatus"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "How would you rate the health of {:name}?",
+          "questionOptions": [
+            "Good",
+            "Average",
+            "Poor"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "chronicIllness"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Does {:name} have any chronic illness?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "questionParameters": {
+            "Jumps": "2:doctorVisits"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "illnessType"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What type of chronic illness does {:name} have?",
+          "questionOptions": [
+            "Diabetes",
+            "Blood pressure",
+            "Heart disease",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "doctorVisits"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many times did {:name} visit a doctor in the last 12 months?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:365"
+          }
+        },
+        {
+          "questionVariables": [
+            "hospitalized"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Was {:name} admitted to a hospital in the last 12 months?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "questionParameters": {
+            "Jumps": "2:smokes"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "hospitalNights"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many nights in total did {:name} stay in hospital?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:1:365"
+          }
+        },
+        {
+          "questionVariables": [
+            "smokes"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Does {:name} smoke or use tobacco?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "disability"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Does {:name} have any difficulty seeing, hearing or walking?",
+          "questionOptions": [
+            "No difficulty",
+            "Some difficulty",
+            "A lot of difficulty"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Trips",
+      "type": "iterativeMember",
+      "model": "pk.gov.pbs.tds_dev.models.MemberTrip",
+      "iterationLabel": "Trip {ino}: {destination}",
+      "questions": [
+        {
+          "questionVariables": [
+            "h_trip"
+          ],
+          "questionType": "Header",
+          "questionStatement": "Trip details"
+        },
+        {
+          "questionVariables": [
+            "destination"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "Where did {:name} travel to?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_CAP_WORDS"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "purpose"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What was the main purpose of the trip?",
+          "questionOptions": [
+            "Visiting family",
+            "Work",
+            "Health",
+            "Other"
+          ],
+          "questionParameters": {
+            "ColumnCount": "NONE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "transport"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What was the main means of transport?",
+          "questionOptions": [
+            "Bus",
+            "Car",
+            "Train",
+            "Air",
+            "Other"
+          ],
+          "questionParameters": {
+            "ColumnCount": "NONE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "nights"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many nights did {:name} stay?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:365"
+          }
+        },
+        {
+          "questionVariables": [
+            "companions"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many household members travelled with {:name}?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:50"
+          }
+        },
+        {
+          "questionVariables": [
+            "cost"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "What was the total cost of the trip in rupees?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:10000000"
+          }
+        },
+        {
+          "questionVariables": [
+            "g_stay"
+          ],
+          "questionType": "GI",
+          "questionStatement": "Where did {:name} stay during the trip?",
+          "subQuestions": [
+            {
+              "questionVariables": [
+                "stay"
+              ],
+              "questionStatement": "Place of stay",
+              "questionType": "RadioChecked",
+              "questionOptions": [
+                "Hotel",
+                "With relatives",
+                "Other"
+              ],
+              "questionParameters": {
+                "ColumnCount": "SINGLE"
+              },
+              "validationRules": {
+                "Validator": "required"
+              },
+              "subQuestions": [
+                {
+                  "questionVariables": [
+                    "stay_cost"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "Cost per night (rupees)",
+                  "questionParameters": {
+                    "InputType": "TYPE_CLASS_NUMBER",
+                    "ShownWhen": "1"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                },
+                {
+                  "questionVariables": [
+                    "stay_relation"
+                  ],
+                  "questionType": "KBI",
+                  "questionStatement": "How are they related?",
+                  "questionParameters": {
+                    "InputType": "TYPE_CLASS_TEXT",
+                    "ShownWhen": "2"
+                  },
+                  "validationRules": {
+                    "Validator": "required"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionVariables": [
+            "satisfaction"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "How satisfied was {:name} with the trip?",
+          "questionOptions": [
+            "Satisfied",
+            "Neutral",
+            "Dissatisfied"
+          ],
+          "questionParameters": {
+            "ColumnCount": "NONE"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Assets",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.HouseholdAssets",
+      "questions": [
+        {
+          "questionVariables": [
+            "vehicle"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Does the household own a motor vehicle?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "mobilePhones"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many mobile phones does the household have?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Agriculture",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.Agriculture",
+      "questions": [
+        {
+          "questionVariables": [
+            "ownsLand"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Does the household own agricultural land?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "livestock"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many livestock animals does the household own?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:9999"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Income",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.HouseholdIncome",
+      "questions": [
+        {
+          "questionVariables": [
+            "mainSource"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the main source of income of the household?",
+          "questionOptions": [
+            "Salary / wages",
+            "Business",
+            "Agriculture",
+            "Remittances",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "earners"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many household members earn an income?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Energy",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.Energy",
+      "questions": [
+        {
+          "questionVariables": [
+            "lighting"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What is the main source of lighting?",
+          "questionOptions": [
+            "Electricity (grid)",
+            "Solar",
+            "Kerosene / gas lamp",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "supplyHours"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "For how many hours a day is electricity available?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Water & Sanitation",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.Sanitation",
+      "questions": [
+        {
+          "questionVariables": [
+            "toiletType"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "What type of toilet does the household use?",
+          "questionOptions": [
+            "Flush",
+            "Pit latrine",
+            "No toilet",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "wasteDisposal"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "How is household waste disposed of?",
+          "questionOptions": [
+            "Collected",
+            "Burned",
+            "Dumped",
+            "Other"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Food Security",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.FoodSecurity",
+      "questions": [
+        {
+          "questionVariables": [
+            "mealsPerDay"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many meals does the household usually eat in a day?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:1:10"
+          }
+        },
+        {
+          "questionVariables": [
+            "skippedMeals"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "In the last month, did anyone skip a meal because there was not enough food?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Migration",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.Migration",
+      "questions": [
+        {
+          "questionVariables": [
+            "movedAway"
+          ],
+          "questionType": "RBI",
+          "questionStatement": "Did any member move away from the household in the last 12 months?",
+          "questionOptions": [
+            "Yes",
+            "No"
+          ],
+          "validationRules": {
+            "Validator": "required"
+          }
+        },
+        {
+          "questionVariables": [
+            "movedCount"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "How many members moved away?",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_NUMBER"
+          },
+          "validationRules": {
+            "Validator": "natural:0:50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Remarks",
+      "type": "household",
+      "model": "pk.gov.pbs.tds_dev.extra.Remarks",
+      "questions": [
+        {
+          "questionVariables": [
+            "remarks"
+          ],
+          "questionType": "KBI",
+          "questionStatement": "Write a remark about this interview.",
+          "questionParameters": {
+            "InputType": "TYPE_CLASS_TEXT|TYPE_TEXT_FLAG_CAP_SENTENCES"
+          },
+          "validationRules": {
+            "Validator": "required"
+          }
+        }
+      ]
+    }
+  ]
+}
