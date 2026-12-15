@@ -8,7 +8,7 @@ Claude's own part (kept here so the plan is in one place). Rules for workers: `.
 | [001-json-all-inputs](001-json-all-inputs.md) | worker | open |
 | [002-json-survey-schema](002-json-survey-schema.md) | architect | done 2026-12-16 |
 | [003-survey-json-demo-sections](003-survey-json-demo-sections.md) | worker | waits for 001 |
-| [004-json-sections-activity](004-json-sections-activity.md) | architect | in progress |
+| [004-json-sections-activity](004-json-sections-activity.md) | architect | framework done 2026-12-16; app switch after 003 |
 | [005-device-check-and-cleanup](005-device-check-and-cleanup.md) | architect | waits for 003 + 004 |
 
 ## Result file template (`NNN-<title>.result.md`, written by the worker on its branch)

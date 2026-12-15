@@ -11,3 +11,4 @@ the worker clone is not needed: workers push into these local repos), merges int
 ## History
 - 2026-12-16: plan approved; decisions in DECISIONS 2026-12-16; worker clone made; TDS skeleton merged into main.
 - 2026-12-16: task 002 done (TDS `pk.gov.pbs.tds.survey`, FormBuilder `JsonQuestionChecks`; 27 tests).
+- 2026-12-16: task 004 framework done *(T80, preview file)*; gemini started 001 in the worker clone.
