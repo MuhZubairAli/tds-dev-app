@@ -825,7 +825,9 @@ sendBroadcast(intent);
 ```
 For purely in-process events prefer a `LiveData`/`SharedFlow` or a local event bus and stop using system broadcasts for them at all.
 
-### 4.7 `startActiveMode(Context)` silently starts the service in IDLE — no location is ever captured
+### 4.7 `startActiveMode(Context)` silently starts the service in IDLE — no location is ever captured — **fixed 2026-12-15**
+
+**Status:** the mode is always sent (Utils); Splash and Login start PASSIVE (user); screens that need a location switch to ACTIVE. Checked on the T80 with `dumpsys location`.
 
 `module/utils/Utils/.../location/LocationService.java:229-259`
 
