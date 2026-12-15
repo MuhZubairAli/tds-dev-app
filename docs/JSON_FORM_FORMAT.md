@@ -108,7 +108,7 @@ All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
   "questionVariables": ["g_stay"], "questionType": "GI",
   "questionStatement": "Where did {:name} stay during the trip?",
   "subQuestions": [{
-    "questionVariables": ["stay"], "questionType": "RadioChecked",
+    "questionVariables": ["stay"], "questionType": "RadioChecked", "questionStatement": "Place of stay",
     "questionOptions": ["Hotel", "With relatives", "Other"],
     "validationRules": { "Validator": "required" },
     "subQuestions": [
@@ -121,7 +121,8 @@ All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
 }
 ```
 
-Option 3 ("Other") has no follow-up. Stored: `stay` (the code), `stay_cost`, `stay_relation`; the
+Option 3 ("Other") has no follow-up. Give the `RadioChecked` a `questionStatement` too: without it a
+debug build shows "Label not found" above the options (audit 11.12). Stored: `stay` (the code), `stay_cost`, `stay_relation`; the
 columns of an option that is not chosen are stored empty. Used in the dev app (`assets/trips.json`).
 
 ## Parameters (`questionParameters`)

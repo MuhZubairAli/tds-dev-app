@@ -13,8 +13,8 @@ or none have it; it cannot be combined with `CheckedWhen` (the older one-set for
 Chosen over options carrying their own `subQuestions`: smaller change, existing forms stay valid.
 
 **Affects.** `docs/JSON_FORM_FORMAT.md`. The ERP portal team must be told (it generates the JSON);
-this is TDS's proposal for the versioned form contract (ROADMAP Phase 5). Checked: the columns of
-an option that is not chosen are stored NULL (the update writes every column of a fresh model).
+this is TDS's proposal for the versioned form contract (ROADMAP Phase 5). Checked on the T80: the columns of an
+option that is not chosen are stored NULL, also after a change (the update writes every column of a fresh model).
 
 ---
 

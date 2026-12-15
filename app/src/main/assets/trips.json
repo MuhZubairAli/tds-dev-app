@@ -108,6 +108,7 @@
         "questionVariables": [
           "stay"
         ],
+        "questionStatement": "Place of stay",
         "questionType": "RadioChecked",
         "questionOptions": [
           "Hotel",

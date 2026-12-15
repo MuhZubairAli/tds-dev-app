@@ -29,4 +29,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: 11.6 fixed (save after every confirmed answer); member listing rule (completed, not deleted) *(tested on the T80)*.
 - 2026-12-15: 4.7 fixed (location mode; passive at launch) *(T80)*; 4.8 by design, made explicit.
 - 2026-12-15: 3.10 fixed (3.11 was fixed 2026-11-12).
-- 2026-12-15: JSON `ShownWhen` for RadioChecked done; T80 check of G18 and Trips "stay" pending; portal team to be told.
+- 2026-12-15: JSON `ShownWhen` for RadioChecked done; checked on the T80 (Trips "stay"); portal team to be told.
