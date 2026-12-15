@@ -947,3 +947,8 @@ releasing.
 - bug 13: `LabelProvider` sets the default locale
 
 The activity classes themselves were not changed beyond the interface switch.
+
+## 2026-12-16 — Keep both ways of building sections
+The demo app keeps its Java sections (`MetaManifest`, maps, fragments, label files) next to `survey.json`; only the
+JSON file is active (`CustomApplication`). Apps will be built both ways, so neither is removed (task 005 step 2
+cancelled). Keep both versions of a demo section equal when one changes (`SurveyJsonTest` checks order and models).

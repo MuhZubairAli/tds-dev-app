@@ -3,7 +3,7 @@
 - **Owner:** architect (Claude) · **Depends on:** 003 and 004 merged
 1. On the T80: each of the 13 sections opens from `survey.json`; answers, resume, per-answer save, member and
    iteration selection, skip jumps; compare stored rows with the Java version for Inputs, Roster, Health, Trips.
-2. Remove the old `MetaManifest`, maps, fragments and label files of the demo app; keep the models.
+2. ~~Remove the old `MetaManifest`, maps, fragments and label files of the demo app~~ — **cancelled 2026-12-16 (user): apps will be built both ways (Java classes and JSON file), so the Java version stays.**
 3. Docs: `JSON_FORM_FORMAT.md` (survey file), DECISIONS, ROADMAP, topics; push.
 
 ## Status (2026-12-16)

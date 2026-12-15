@@ -8,12 +8,20 @@ import pk.gov.pbs.formbuilder.core.IErrorStatementProvider;
 import pk.gov.pbs.tds.CustomApplicationBase;
 import pk.gov.pbs.tds.survey.JsonMetaManifest;
 import pk.gov.pbs.tds.util.MetaManifestBase;
+import pk.gov.pbs.tds_dev.inputs.AllInputsCodes;
 
 public class CustomApplication extends CustomApplicationBase {
     /** The survey file in assets that describes every section (docs/plans/JSON_SECTIONS.md). */
     static final String SURVEY_ASSET = "survey.json";
 
     private JsonMetaManifest mManifest;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // the code list of the Inputs annex questions (S6, G7); only the Java Inputs fragment loaded it before
+        AllInputsCodes.ensureLoaded(this);
+    }
 
     /** Read once; a broken survey file stops the app at start with every problem listed. */
     @Override
