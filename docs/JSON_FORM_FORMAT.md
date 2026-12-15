@@ -83,6 +83,8 @@ The form is a JSON array of questions.
 | `ACKBI` | Keyboard input with suggestions | `DatumIdentifier` |
 | `DI` | Date (day, month, year) | |
 | `GI` | Group question | `subQuestions` |
+| `RatingBar` | Star rating; `questionVariables`: `[question, answer]` | `questionOptions` (star labels), `RatingLabel` |
+| `Data` | Read-only code label | `questionOptions`, `Value`, `OptionStart` |
 
 All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
 
@@ -100,6 +102,19 @@ All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
 | `GridKBI` | Grid of keyboard inputs. The variables after the first are the cells; `questionOptions` are their labels, in the same order | `ColumnCount`, `InputType`, one `Filter` |
 | `Checked` | A check box that opens its `subQuestions` when checked | `subQuestions` |
 | `RadioChecked` | Radio buttons that open sub-questions for certain answers: each option its own (`ShownWhen` on the sub-questions), or one set for some options (`CheckedWhen`) | `questionOptions`, `ColumnCount`, `CheckedWhen`, `subQuestions` |
+| `KBI2x` | Two keyboard inputs (`<a>`, `<b>`) | `questionOptions` (2), `InputType` |
+| `KBI3x` | Three keyboard inputs (`<a>..c`) | `questionOptions` (3), `InputType` |
+| `DualKBI` | Two side-by-side keyboard inputs (`<a>`, `<b>`) | `questionOptions` (2), `InputType` |
+| `DoubleDualKBI` | Two groups of two keyboard inputs (`<a1>`, `<a2>`, `<b1>`, `<b2>`) | `questionOptions` (2), `SubLabels` (2 `\|`-separated), `InputType` |
+| `SPI3x` | Three spinners in a row | `subQuestions` (3 `SPI` parts) |
+| `RatingBar` | Star rating | `questionOptions` (star labels) |
+| `ButtonedKBI` | Keyboard input with 1–3 preset-value buttons | `questionHintStatement`, `ButtonValues` (1–3 `\|`-separated), `questionOptions` (same count), `InputType` |
+| `CheckedKBI` | Check box with keyboard input | `questionHintStatement`, `InputType` |
+| `CheckedKBI_SPI` | Check box with keyboard input and spinner | `questionHintStatement`, `questionOptions`, `InputType` |
+| `ExpenditureKBI4x` | Check box with 4 expenditure fields | `questionOptions` (4 units), `Titles` (4 `\|`-separated), `InputType` |
+| `ExpenditureKBI8x` | Check box with 8 expenditure fields | `questionOptions` (8), `Titles` (3 `\|`-separated), `InputType` |
+| `GridData` | Grid of read-only data cells; `questionVariables`: `[grid, cell1, ...]` | `questionOptions` (cell labels), `Values` (`\|`-separated, same count), `ColumnCount` |
+| `Section` | Sub-block of group inputs | `subQuestions` (any group part) |
 
 ### Example: each option its own follow-up (`ShownWhen`)
 
@@ -139,6 +154,12 @@ columns of an option that is not chosen are stored empty. Used in the dev app (`
 | `ShownWhen` | On a sub-question of a `RadioChecked`: the option codes, separated by commas, for which this sub-question is shown. Sub-questions with the same codes form the follow-up of those options; an option no sub-question names shows nothing. Give it to every sub-question or to none; not together with `CheckedWhen`. | `"1"`, `"2,3"` |
 | `DatumIdentifier` | A JSON object as text, with a `key`, or a `section` and a `column` (single or double quotes), or just the key. | `"{'key':'country'}"`, `"{'section':'test', 'column':'hobbies'}"`, `"country"` |
 | `Critical` | `"true"` marks the question as critical. | `"true"` |
+| `RatingLabel` | Text beside the stars of a top-level `RatingBar` | `"Satisfaction"` |
+| `Value` | Code shown by a `Data` question | `"2"` |
+| `Values` | Cell values of a `GridData` part, separated by `\|` | `"2\|2"` |
+| `SubLabels` | Two sub-input hint labels for `DoubleDualKBI`, separated by `\|` | `"Primary\|Secondary"` |
+| `ButtonValues` | Up to 3 values written by `ButtonedKBI` buttons, separated by `\|` | `"98\|99"` |
+| `Titles` | Headings for `ExpenditureKBI4x` (4) or `ExpenditureKBI8x` (3), separated by `\|` | `"Paid quantity\|Paid value\|Unpaid quantity\|Unpaid value"` |
 
 ## Validation rules (`validationRules`)
 
@@ -152,6 +173,10 @@ columns of an option that is not chosen are stored empty. Used in the dev app (`
 (for example `optional@between:1:5`). An unknown rule is an error.
 
 ## Not supported in JSON
+
+Buttons that run an action (`ButtonInput`, `ButtonProgressInput`, `QuestionButtonGroup`, `GroupInputGridButton`) are
+refused with a message (decision 2026-12-16).
+
 
 Left out on purpose until the rule language is decided:
 

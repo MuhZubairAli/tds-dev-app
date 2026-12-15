@@ -26,5 +26,4 @@ Framework done and checked on the T80 with a local 3-section preview file. Notes
 - `{:name}` in the **roster** is the answer to its question `name` (`JsonRosterSectionFragment.ROSTER_NAME_VARIABLE`).
 - Labels: an empty `LabelProvider` (its `en()` overridden); every label comes from the JSON.
 - Left: after 003, the app's `CustomApplication` returns `JsonMetaManifest.fromAsset(this, "survey.json")` (cached in a
-  field) and `ErrorStatements.getInstance()` as error provider; after 001, `JsonSectionParts.map` uses the new
-  `JsonBasedQuestionnaireMap(JsonQuestion[])` constructor instead of the Gson round trip.
+  field) and `ErrorStatements.getInstance()` as error provider; `JsonSectionParts.map` uses the new `JsonBasedQuestionnaireMap(JsonQuestion[])` (done after 001).

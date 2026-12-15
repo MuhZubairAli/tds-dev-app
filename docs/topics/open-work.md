@@ -32,3 +32,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: JSON `ShownWhen` for RadioChecked done; checked on the T80 (Trips "stay"); portal team to be told.
 - 2026-12-15: 11.7 fixed (AutoComplete resume) *(T80)*.
 - 2026-12-16: full Inputs run on the T80: completed and restored; new 11.24 (GridData blocks / resumes there), 11.25 (singular DateInput typed digits); seen again 11.8, 11.9, 11.14–11.16, 11.18.
+- 2026-12-16: 11.8 and 11.15 fixed (task 001); 11.26 new (DualKBI validator).
