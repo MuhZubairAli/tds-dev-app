@@ -10,7 +10,7 @@
 10.9 S4 small API issues. (10.1, 10.2, 10.4–10.6 fixed; 10.3 by design.)
 
 ## Findings not fixed (audit §11, Inputs test section)
-11.6 S1 crash save not reliable · 11.7–11.12 S2 (AutoComplete resume, DoubleDualKBI validators, spinner placeholder accepted,
+ 11.7–11.12 S2 (AutoComplete resume, DoubleDualKBI validators, spinner placeholder accepted,
 `SGExpenditureKBI4x` reverses digits, Checked with code label stores nothing, debug/release label difference) ·
 **11.22 S2 login screen ships a literal password in every build** · 11.13–11.18 S3 · 11.19–11.21, 11.23 S4.
 
@@ -26,3 +26,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: 10.3 closed as by design (enumerators work section by section).
 - 2026-12-15: 10.2 fixed (BlockBoundary is a framework model) *(tested on the T80)*.
 - 2026-12-15: 10.4 (tested on the T80), 10.5 and 10.6 fixed, one test each.
+- 2026-12-15: 11.6 fixed (save after every confirmed answer); member listing rule (completed, not deleted) *(tested on the T80)*.

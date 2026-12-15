@@ -3,3 +3,5 @@
 - 2026-12-15: Mapbox is not used by TDS — remove it; Phase 0 set aside [open-work]
 - 2026-12-15: workspace reorganised: TDS docs into `tds-dev-app/docs`, own MASTER_CONTEXT; workspace map in `../WORKSPACE.md` [master-context]
 - 2026-12-15: enumerators collect data section by section; the next section opening the first unfinished member is fine (10.3 by design) [open-work]
+- 2026-12-15: outside the roster, a member appears only if the roster entry is completed and not deleted [modules]
+- 2026-12-15: crash save keeps confirmed answers only (option A); save after every confirmed answer approved [open-work]

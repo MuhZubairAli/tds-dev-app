@@ -39,7 +39,7 @@ Order matters — root causes first (audit §2):
 
 - [x] §2.1 `Constants.DEBUG_MODE` hardcoded `true` → `TdsConfig`: training mode by product flavor, diagnostics by `BuildConfig.DEBUG` (2026-11-11, needs build + device test).
 - [x] §2.2 `ExceptionReporter.handle()` inverted → always logs to an app-private file; rethrows only in debug builds (2026-11-11, needs build + device test).
-- [x] §2.3 Global crash handler with `System.exit(0)` → one `CrashHandler`: log, best-effort save, delegate (2026-11-11, needs build + device test). Autosave after each answer is still open.
+- [x] §2.3 Global crash handler with `System.exit(0)` → one `CrashHandler`: log, best-effort save, delegate (2026-11-11, needs build + device test). Autosave after each answer: done 2026-12-15 (§11.6).
 - [x] §3.1 Dummy session created automatically → `getLoginPayload()` only reads; training builds sign in with the "Training Mode" button (2026-11-11, checked on emulator).
 - [x] §3.2 "Training Mode" login: hidden by default, shown only in the training flavor; `loginForTraining()` private and refuses production builds (2026-11-11, production build not run on a device).
 - [x] §3.3 Backup restore checks: independent owner + integrity checks, all rows checked before writing, missing config keeps checks on, integrity value fixed (2026-11-11, restore not run on a device).
@@ -136,3 +136,5 @@ Order matters — root causes first (audit §2):
 | 2026-12-15 | §10.6 | Member sections leave out deleted members (`MemberFilter`, test `MemberFilterTest`; roster and member spinner use the same test) |
 | 2026-12-15 | §10.5 | `GroupInputChecked.getAnswers()` leaves the slots of a sub-input without answers empty (test `GroupInputCheckedTest`) |
 | 2026-12-15 | §10.4 | Section tabs and the questions' reset / lock buttons take no key focus. On the T80: Enter three times with no input focused stays in the section, focus on a question's next button (on a locked question it scrolls to the next unlocked question and flashes it), answers unchanged |
+| 2026-12-15 | §11.6 | Open entry stored after every confirmed answer; crash save stores confirmed answers only. Tests `AnswerSaveSchedulerTest`. On the T80: S4 answered, app force-stopped while on screen (no onStop, no crash handler), restarted: S4 in the database and restored |
+| 2026-12-15 | (members) | Sections other than the roster list only members whose roster entry is completed and who are not deleted (`MemberRules`, `MemberFilter`; tests `MemberFilterTest`). On the T80: a member with two roster answers is resumed in the roster and not offered by a member spinner in Inputs. Drug Use Survey builds and its unit tests pass; not run on a device |

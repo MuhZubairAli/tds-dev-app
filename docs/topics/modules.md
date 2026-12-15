@@ -9,6 +9,10 @@ packages: `CLAUDE.md`.
 - Question buttons: reset (tap on an unlocked question clears it; long press on a locked one unlocks it), lock, and
   "next" (on a locked question it scrolls to the next unlocked question and flashes it). Only "next" takes key
   focus (§10.4).
+- Saving: the open entry is stored after each confirmed answer (`onAnswerConfirmed`, 300 ms), on `onStop`, and
+  on a crash (confirmed answers only) (§10.1, §11.6) *(T80)*.
+- Members: roster = every member not deleted; other sections = roster entry completed and not deleted
+  (`MemberRules`, FormBuilder) *(T80)*.
 - Database: reflection-based ORM; Room vs custom ORM is a Phase 4 decision.
 - GeoMap: osmdroid; offline map archives, else OpenStreetMap online tiles (Mapbox removed 2026-12-15) *(built)*.
 - TDS: activities (login, main menu, listing, sections, sync); `JsonBasedQuestionnaireMap` reads `docs/JSON_FORM_FORMAT.md`.
@@ -19,3 +23,4 @@ packages: `CLAUDE.md`.
 ## History
 - 2026-12-15: created.
 - 2026-12-15: question buttons and key focus (§10.4).
+- 2026-12-15: saving and member listing rules.

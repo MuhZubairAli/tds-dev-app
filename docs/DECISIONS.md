@@ -4,6 +4,28 @@ One entry per significant decision: what was decided, why, and what it affects. 
 
 ---
 
+## 2026-12-15 — Every confirmed answer is stored; crash save stores confirmed answers only; members outside the roster
+
+**Decision (user, plan approved).**
+1. The open entry is stored shortly after each confirmed answer (question locked by "next" or the
+   lock button): `ISectionContext.onAnswerConfirmed()` (FormBuilder) → `SectionFragment` saves via
+   `AnswerSaveScheduler` (300 ms, a burst of confirmations is one write). Same rules as the
+   background save (10.1): confirmed answers only, nothing while an earlier question is unlocked.
+2. The crash save (fragments and `ActivitySection`) stores confirmed answers only; it no longer
+   marks unlocked questions as locked. A crash loses at most the question being answered.
+3. Members: the roster lists every member who is not deleted; every other section (member lists,
+   member spinner, `HouseholdMembersSpinnerInput`) lists only members whose roster entry is
+   completed and who are not deleted (`MemberRules`). "Not deleted" is `status != 0`: a member
+   updated after a sync (status 11) stays listed (before, `status == 1` dropped such members).
+
+**Why.** Audit §11.6: the crash save failed after a second crash and never runs on an ANR.
+
+**Affects.** `onSectionModelStored` now runs after every answer (Drug Use Survey Sections 4 and 8
+re-sync dependent entries each time). Partial entries (status "opened") are stored from the first
+answer. The legacy activities (`MemberActivity`, `RosterActivity`, …) keep their own member lists.
+
+---
+
 ## 2026-12-15 — Member sections: the next section opens the first unfinished member (10.3 by design)
 
 **Decision (user).** "Go to next section" keeps opening the first eligible member without a completed
