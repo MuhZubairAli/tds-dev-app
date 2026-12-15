@@ -17,6 +17,8 @@ import pk.gov.pbs.tds_dev.extra.Remarks;
 import pk.gov.pbs.tds_dev.extra.RemarksFragment;
 import pk.gov.pbs.tds_dev.extra.Sanitation;
 import pk.gov.pbs.tds_dev.extra.SanitationFragment;
+import pk.gov.pbs.tds_dev.inputs.AllInputs;
+import pk.gov.pbs.tds_dev.inputs.AllInputsFragment;
 import pk.gov.pbs.tds_dev.models.HouseholdRoster;
 import pk.gov.pbs.tds_dev.models.HousingCondition;
 import pk.gov.pbs.tds_dev.models.MemberHealth;
@@ -38,6 +40,9 @@ public final class MetaManifest extends MetaManifestBase {
     }
 
     private void registerSections(){
+        // one question for every input of FormBuilder
+        registerSection(AllInputsFragment.class, AllInputs.class, "Inputs");
+        
         registerSection(RosterFragment.class, HouseholdRoster.class, "Roster");
         registerSection(HousingConditionFragment.class, HousingCondition.class, "Housing");
         registerSection(MemberHealthFragment.class, MemberHealth.class, "Health");
@@ -52,6 +57,7 @@ public final class MetaManifest extends MetaManifestBase {
         registerSection(FoodSecurityFragment.class, FoodSecurity.class, "Food Security");
         registerSection(MigrationFragment.class, Migration.class, "Migration");
         registerSection(RemarksFragment.class, Remarks.class, "Remarks");
+
     }
 
     public static MetaManifest getInstance() {
