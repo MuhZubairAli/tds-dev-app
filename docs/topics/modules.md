@@ -6,6 +6,9 @@ packages: `CLAUDE.md`.
 
 - FormBuilder: inputs (singular and group), validators, section fragments, `QuestionnaireMap`, `ResumeRule`, answers tree
   (`answers.Answer` / `Answers`, 2026-12-01), RadioChecked per-option branches (`docs/plans/RADIO_CHECKED_PER_OPTION.md`).
+- Question buttons: reset (tap on an unlocked question clears it; long press on a locked one unlocks it), lock, and
+  "next" (on a locked question it scrolls to the next unlocked question and flashes it). Only "next" takes key
+  focus (§10.4).
 - Database: reflection-based ORM; Room vs custom ORM is a Phase 4 decision.
 - GeoMap: osmdroid; offline map archives, else OpenStreetMap online tiles (Mapbox removed 2026-12-15) *(built)*.
 - TDS: activities (login, main menu, listing, sections, sync); `JsonBasedQuestionnaireMap` reads `docs/JSON_FORM_FORMAT.md`.
@@ -15,3 +18,4 @@ packages: `CLAUDE.md`.
 
 ## History
 - 2026-12-15: created.
+- 2026-12-15: question buttons and key focus (§10.4).
