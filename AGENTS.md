@@ -11,7 +11,8 @@ Read this file, then `CLAUDE.md` (project rules, layout, build — they apply to
 | Worker (Gemini, DeepSeek, …) | does **one** task file from `docs/delegated/` on its own branch | `../tds-dev-app-worker` |
 
 ## How a worker does a task
-1. In `../tds-dev-app-worker`: `git pull` in the app repo and in each module repo you will touch (`main`).
+1. In `../tds-dev-app-worker`, in the app repo and in each module repo you will touch: `git checkout main`, then
+   `git pull` (your previous task's branches stay as they are; the architect has merged them).
 2. Read the task file `docs/delegated/NNN-<title>.md` completely. Do only that task.
 3. Create the branch `<agent>/NNN-<title>` (e.g. `gemini/001-json-all-inputs`) in **every repo you change**
    (the app repo and each module repo; a module is its own git repository: `modules/<name>`).

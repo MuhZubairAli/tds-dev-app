@@ -75,3 +75,12 @@
 | `SubLabels` | Two sub-input hint labels for `DoubleDualKBI`, separated by `\|` | `"Primary\|Secondary"` |
 | `ButtonValues` | Up to 3 values written by `ButtonedKBI` buttons, separated by `\|` | `"98\|99"` |
 | `Titles` | Headings for `ExpenditureKBI4x` (4) or `ExpenditureKBI8x` (3), separated by `\|` | `"Paid quantity\|Paid value\|Unpaid quantity\|Unpaid value"` |
+
+## Review (architect, 2026-12-16) — merged
+- Code: as specified; the new constructor, all 13 types, the checks and both audit fixes are right. Merged as is.
+- Checked on the T80: the JSON Inputs section reads the entry stored by the Java map (only G13, unanswerable before
+  11.8, was asked again); G13 stores its four fields; S4 changed to "Summer" stored `spi` = 2.
+- For next time: the stored row above has every spinner at 0 and `gDDuala1=128192`, `gCkbib=92`: the placeholder was
+  accepted (audit 11.9) and digits went into the wrong field because the form scrolls when a field gets focus. Re-dump
+  after every tap and check each value before going on (`../domain/topics/device-operation.md`). The comparison with
+  the Java map (§6) was not reported; say so when a step is skipped.
