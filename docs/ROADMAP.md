@@ -84,8 +84,8 @@ Order matters — root causes first (audit §2):
 ## Phase 5 — JSON form engine
 
 - [ ] Agree a **versioned JSON form contract** with the ERP portal team (form, sections, question types, options, validation rules, skip/display logic, repeat groups, calculated fields). Write it as a JSON Schema in `docs/`.
-- [ ] Parser + validator for incoming form JSON (reject/flag unsupported versions). Started 2026-11-12: `JsonBasedQuestionnaireMap` reads the current format (`docs/JSON_FORM_FORMAT.md`) and rejects what it cannot build; no version check yet.
-- [ ] Renderer: sections → screens/fragments (see `docs/SECTION_FRAGMENTS_GUIDE.md`), questions → input components via the registry.
+- [x] Parser + validator for incoming form JSON (reject/flag unsupported versions). `JsonBasedQuestionnaireMap` (all input types, 2026-12-16) rejects what it cannot build; the survey file (`JsonSurvey`) checks `formatVersion`, types, models and fields and lists every problem (2026-12-16).
+- [x] Renderer: sections → screens/fragments: `JsonMetaManifest` + generic section fragments + `JsonSectionsActivity`; the dev app runs all 13 demo sections from `survey.json` (2026-12-16, T80). Java sections stay usable next to it.
 - [ ] Rule engine for validation and skip logic. Deliberately postponed: the rule language and its terms are decided once the app is stable (DECISIONS 2026-11-12); until then simple validators and simple jumps only.
 - [ ] Storage of responses (support form versions changing over time).
 - [ ] Auto-sync: queued, retryable, idempotent uploads; conflict handling.
