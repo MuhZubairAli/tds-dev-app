@@ -48,7 +48,7 @@ Order matters — root causes first (audit §2):
 - [x] §3.8 `ValueStore` locale-dependent numbers, §3.9 mutable shared constants → fixed (2026-11-11).
 - [x] §3.12, §4.1 Database upgrades keep the data: fixed file names, old `_vN` files adopted, additive `onUpgrade` / `onDowngrade`; version stays the sum of table versions, per-model versions recorded in `_model_versions` (2026-11-12).
 - [x] §3.13 A save that does not leave the section no longer makes the next save insert again (duplicate roster member, "save failed" on tabs); section fragments only
-- [ ] Validation bypass §3.10, §3.11.
+- [x] Validation bypass §3.10, §3.11 (§3.11: 2026-11-12; §3.10: 2026-12-15, tests `ValidatorConjunctTest`).
 - [x] §3.5 Zip Slip → `ZipExtractor`: rejects entries outside the folder, too many entries, too much data; backup archives are signed (`BackupSignature`) (2026-11-11). Public storage and the exported receiver are still open.
 - [ ] Security §3.5 (rest of the chain), §4.5, §4.6, §4.9, §4.13–§4.17.
 - [ ] Sync/upload §4.4, §4.10–§4.12.
@@ -140,3 +140,4 @@ Order matters — root causes first (audit §2):
 | 2026-12-15 | (members) | Sections other than the roster list only members whose roster entry is completed and who are not deleted (`MemberRules`, `MemberFilter`; tests `MemberFilterTest`). On the T80: a member with two roster answers is resumed in the roster and not offered by a member spinner in Inputs. Drug Use Survey builds and its unit tests pass; not run on a device |
 | 2026-12-15 | §4.7 | LocationService always gets its mode; Splash and Login start PASSIVE (user: saves battery). T80: passive request after launch, gps after "Start Listing" |
 | 2026-12-15 | §4.8 | (0, 0) = "location not found" (user): marker named (`ILocationChangeCallback.notFound()`, `onLocationUnavailable()`), output unchanged; DECISIONS. Build only (login timeout not reachable in training mode) |
+| 2026-12-15 | §3.10 | AND / OR parts of validators are checked; `OptionalValidator` checks its rule with its parts; error messages name the failed part. 7 tests. Unused by every form so far, so no stored data was affected |

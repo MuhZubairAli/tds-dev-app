@@ -505,7 +505,9 @@ If the mutable API must stay for compatibility, keep the constants but add an `i
 > read-only; `setValue` on them throws `UnsupportedOperationException`. Other `ValueStore`
 > objects stay mutable (the inputs write answers into them).
 
-### 3.10 Validation bypass: compound AND/OR rules are never evaluated
+### 3.10 Validation bypass: compound AND/OR rules are never evaluated — **fixed 2026-12-15**
+
+**Status:** `isValid()` evaluates `(rule AND every AND part) OR any OR part`; `OptionalValidator` uses `isValid()` of its rule; messages name the failed part (`getFailureErrorStatement()`). No form used `addConjunct` (TDS, dev app, Drug Use Survey, HIES/HBS/LFS maps searched). Tests: `ValidatorConjunctTest`.
 
 `module/builder/FormBuilder/.../validator/Validator.java:11-56` — **[verified]** by grep: `andConjuncts` and `orConjuncts` are written in `addConjunct` and **read nowhere in the codebase**
 
