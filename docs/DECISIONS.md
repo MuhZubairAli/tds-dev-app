@@ -4,6 +4,19 @@ One entry per significant decision: what was decided, why, and what it affects. 
 
 ---
 
+## 2026-12-15 — Member sections: the next section opens the first unfinished member (10.3 by design)
+
+**Decision (user).** "Go to next section" keeps opening the first eligible member without a completed
+entry, not the member just interviewed. Enumerators collect data section by section (all members
+through one section, then the next), the member spinner shows whose entry is open, and the
+enumerator may choose any member there.
+
+**Affects.** Audit 10.3 is closed as by design; `navigateToSection` and
+`MemberSectionFragment.determineCourseOfAction` stay as they are. If a survey is ever interviewed
+member by member, revisit this (keep the current member, or a per-survey setting).
+
+---
+
 ## 2026-12-01 — RadioChecked: sub-inputs per option, fixed answers layout
 
 **Decision.** `GroupInputRadioChecked` holds its sub-inputs in branches (`RadioCheckedBranch`):
