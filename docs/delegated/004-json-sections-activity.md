@@ -27,3 +27,4 @@ Framework done and checked on the T80 with a local 3-section preview file. Notes
 - Labels: an empty `LabelProvider` (its `en()` overridden); every label comes from the JSON.
 - Left: after 003, the app's `CustomApplication` returns `JsonMetaManifest.fromAsset(this, "survey.json")` (cached in a
   field) and `ErrorStatements.getInstance()` as error provider; `JsonSectionParts.map` uses the new `JsonBasedQuestionnaireMap(JsonQuestion[])` (done after 001).
+- Done 2026-12-16: the app switched to `survey.json`. The first T80 run found 11.27 (resumed G13 empty), fixed in FormBuilder 110e72f.
