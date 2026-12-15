@@ -6,9 +6,8 @@
 - `app/.../MemberHealthFragment.java`: two unused imports, uncommitted (the user's unfinished work?).
 
 ## Findings not fixed (audit §10, DUS test campaign)
-10.4 S3 Enter selects a section tab · 10.5 S3
-`GroupInputChecked.getAnswers` NPE · 10.6 S3 deleted members kept by `filterHouseholdMembers` · 10.7 S3 changed answer does
-not re-check later questions (design) · 10.8 S4 specify dialog accepts anything · 10.9 S4 small API issues.
+10.7 S3 changed answer does not re-check later questions (design) · 10.8 S4 specify dialog accepts anything ·
+10.9 S4 small API issues. (10.1, 10.2, 10.4–10.6 fixed; 10.3 by design.)
 
 ## Findings not fixed (audit §11, Inputs test section)
 11.6 S1 crash save not reliable · 11.7–11.12 S2 (AutoComplete resume, DoubleDualKBI validators, spinner placeholder accepted,
@@ -26,3 +25,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: 10.1 fixed (TDS 8a8485b) and checked on the T80 *(tested)*.
 - 2026-12-15: 10.3 closed as by design (enumerators work section by section).
 - 2026-12-15: 10.2 fixed (BlockBoundary is a framework model) *(tested on the T80)*.
+- 2026-12-15: 10.4 (tested on the T80), 10.5 and 10.6 fixed, one test each.

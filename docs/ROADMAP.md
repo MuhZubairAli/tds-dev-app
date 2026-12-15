@@ -133,3 +133,6 @@ Order matters — root causes first (audit §2):
 | 2026-12-15 | §10.1 | Open entry stored when the app goes to the background (`SectionFragment.onStop`, TDS 8a8485b of 2026-12-01). Checked on the T80 with the dev app (Inputs section): 2 answers, Home, force-stop, reopen → restored; a third answer, again → restored, still one row in `AllInputs` (inserted, then updated). Not checked: a question unlocked for a change (save skipped by design), the DUS app |
 | 2026-12-15 | §10.3 | Closed as by design (user): enumerators work section by section; see DECISIONS.md |
 | 2026-12-15 | §10.2 | `BlockBoundary` added to the framework models (`MetaManifestBase`); test `getModels_includesBlockBoundary`. Dev app and Drug Use Survey build; on the T80 the existing database was upgraded and "Start Listing" opens the map |
+| 2026-12-15 | §10.6 | Member sections leave out deleted members (`MemberFilter`, test `MemberFilterTest`; roster and member spinner use the same test) |
+| 2026-12-15 | §10.5 | `GroupInputChecked.getAnswers()` leaves the slots of a sub-input without answers empty (test `GroupInputCheckedTest`) |
+| 2026-12-15 | §10.4 | Section tabs and the questions' reset / lock buttons take no key focus. On the T80: Enter three times with no input focused stays in the section, focus on a question's next button, answers unchanged |
