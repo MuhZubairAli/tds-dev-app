@@ -4,6 +4,20 @@ One entry per significant decision: what was decided, why, and what it affects. 
 
 ---
 
+## 2026-12-15 — Location (0, 0) means "location not found"
+
+**Decision (user).** A location that could not be found is stored and sent as latitude 0,
+longitude 0 (provider `"mockLocation"`), never as null, so every consumer gets the usual JSON.
+The marker is built by `ILocationChangeCallback.notFound()` (Utils); a timeout of
+`verifyCurrentLocation` calls `onLocationUnavailable()`, which passes the marker by default.
+Code that calculates with a location (inside the block, distance, map centre) checks
+`LocationUtils.isValidLocation()` (GeoMap: not null and not (0, 0)) first.
+
+**Affects.** Audit §4.8 is by design, now explicit. Output unchanged. Login keeps falling back
+silently after 30 s.
+
+---
+
 ## 2026-12-15 — Every confirmed answer is stored; crash save stores confirmed answers only; members outside the roster
 
 **Decision (user, plan approved).**

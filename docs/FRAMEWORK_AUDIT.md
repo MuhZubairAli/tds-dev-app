@@ -855,7 +855,9 @@ and `setModeIdle()` calls `mLocationManager.removeUpdates(...)` and requests not
 
 **Fix:** move the `putSerializable` for the mode out of the conditional.
 
-### 4.8 A timeout hands the caller a fabricated location at (0, 0)
+### 4.8 A timeout hands the caller a fabricated location at (0, 0) — **by design, made explicit 2026-12-15**
+
+**Status:** (0, 0) is the agreed "location not found" marker (user); built by `ILocationChangeCallback.notFound()`, recognised by `LocationUtils.isValidLocation()`. See DECISIONS 2026-12-15.
 
 `module/utils/Utils/.../CustomActivity.java:709-715`
 

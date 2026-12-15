@@ -27,4 +27,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: 10.2 fixed (BlockBoundary is a framework model) *(tested on the T80)*.
 - 2026-12-15: 10.4 (tested on the T80), 10.5 and 10.6 fixed, one test each.
 - 2026-12-15: 11.6 fixed (save after every confirmed answer); member listing rule (completed, not deleted) *(tested on the T80)*.
-- 2026-12-15: 4.7 fixed (location mode; passive at launch) *(T80)*; 4.8 proposal pending (user: (0,0) is the "not found" marker).
+- 2026-12-15: 4.7 fixed (location mode; passive at launch) *(T80)*; 4.8 by design, made explicit.
