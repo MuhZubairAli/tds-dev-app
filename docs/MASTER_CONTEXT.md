@@ -10,6 +10,7 @@ Workspace map and shared domain knowledge: `../WORKSPACE.md`, `../domain/MASTER_
 - [open-work](topics/open-work.md) — what is still to do: uncommitted fixes 11.1–11.5, findings 10.x / 11.x, roadmap phases.
 - [build-and-tools](topics/build-and-tools.md) — building through watch.bat, devices, git in submodules, line endings.
 - [modules](topics/modules.md) — the six modules, dependency direction, where things live.
+- [json-sections](topics/json-sections.md) — **in progress:** all sections from `survey.json`, one activity; tasks 001–005, worker clone.
 - [dus-app](topics/dus-app.md) — the Drug Use Survey app built on TDS (`../drug-use-survey`): status, test campaign.
 
 ## Specifications (long documents; open only the section you need)

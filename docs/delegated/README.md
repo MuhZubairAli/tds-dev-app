@@ -1,0 +1,24 @@
+# docs/delegated — task files for other agents
+
+`NNN-<title>.md`: one task, written by the architect (Claude). Owner `worker` = any other agent, `architect` =
+Claude's own part (kept here so the plan is in one place). Rules for workers: `../../AGENTS.md`.
+
+| Task | Owner | Status |
+|---|---|---|
+| [001-json-all-inputs](001-json-all-inputs.md) | worker | open |
+| [002-json-survey-schema](002-json-survey-schema.md) | architect | open |
+| [003-survey-json-demo-sections](003-survey-json-demo-sections.md) | worker | waits for 001 + 002 |
+| [004-json-sections-activity](004-json-sections-activity.md) | architect | waits for 002 |
+| [005-device-check-and-cleanup](005-device-check-and-cleanup.md) | architect | waits for 003 + 004 |
+
+## Result file template (`NNN-<title>.result.md`, written by the worker on its branch)
+```
+# NNN <title> — result
+- Agent / model:
+- Branches and last commits: app `<branch>` <sha>; modules/<name> `<branch>` <sha>
+- Files changed (every one):
+- Build: <command> → result
+- Tests: <counts per module, new tests by name>
+- Emulator checks: <what was done and seen>
+- Not done / problems / things noticed outside the task:
+```

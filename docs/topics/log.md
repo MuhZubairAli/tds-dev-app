@@ -9,3 +9,4 @@
 - 2026-12-15: location service passive at launch, active only when a screen needs it [open-work]
 - 2026-12-15: location (0,0) means "location not found"; consumers rely on it (no null, no other JSON) [open-work]
 - 2026-12-15: JSON RadioChecked per option: `ShownWhen` on sub-questions (option A) [open-work]
+- 2026-12-16: one JSON file for all sections + one activity; worker agents in `../tds-dev-app-worker`; skeleton merged into main [json-sections]

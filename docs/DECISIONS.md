@@ -4,6 +4,18 @@ One entry per significant decision: what was decided, why, and what it affects. 
 
 ---
 
+## 2026-12-16 — All sections of a survey from one JSON file; work shared with other agents
+
+**Decision (user).** `app/src/main/assets/survey.json` describes every section (type, id, model, eligibility,
+iteration label, questions); one activity (`JsonSectionsActivity`) shows them; existing models for now, schema
+from JSON in the next phase. Skip logic: `Jumps` only. Eligibility: `ageMin`, `ageMax`, `gender`, `relation`.
+Buttons that write a value can be described; action buttons stay Java. Other agents work in
+`../tds-dev-app-worker` on `<agent>/NNN-…` branches (remotes = the local repos); Claude reviews, merges into
+`main` and pushes. TDS-Main's `skeleton` was merged into `main`, the branch all repos use from now on.
+Plan: `docs/plans/JSON_SECTIONS.md`; tasks `docs/delegated/`.
+
+---
+
 ## 2026-12-15 — JSON RadioChecked: each option its own sub-questions (`ShownWhen`)
 
 **Decision (user).** In JSON, a sub-question of a `RadioChecked` names the option codes it is shown
