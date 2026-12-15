@@ -3,11 +3,9 @@
 **Summary:** from `docs/ROADMAP.md` and `docs/FRAMEWORK_AUDIT.md` §10–11. Verified against the files on 2026-12-15.
 
 ## First
-- **Uncommitted fixes 11.1–11.5** (Inputs test section, 2026-12-01, earlier Claude session): FormBuilder working tree has
-  changes in GroupInputBuilder, ResumeRule, Askable, GroupInputCBI / KBI2x / RBI / Selectable / Checked / RadioChecked and
-  `FluentBuilderUsageTest`; app: `MetaManifest.java`, `MemberHealthFragment.java`, `strings.xml`, assets. Review, test,
-  commit one fix per commit (audit § in the message), then update the pointers.
-- Uncommitted deletion of the old `tools/` scripts in the repo (moved out on 2026-11-12) — commit it.
+- **10.1** (open entry lost in the background): code in TDS 8a8485b (`SectionFragment.saveOpenEntryInBackground`,
+  2026-12-01), not yet checked on a device.
+- `app/.../MemberHealthFragment.java`: two unused imports, uncommitted (the user's unfinished work?).
 
 ## Findings not fixed (audit §10, DUS test campaign)
 10.1 S1 open entry lost when the app is killed in the background · 10.2 S2 "Start Listing" crashes (`BlockBoundary` table
@@ -26,3 +24,5 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 
 ## History
 - 2026-12-15: created from the roadmap and the audit.
+- 2026-12-15: 11.1–11.5 were committed on 2026-12-01 (FormBuilder 63ae140); RadioChecked per option, answer tree,
+  resume header fix, radio single answer and the app Inputs section committed (FormBuilder dfef57b..9e075ef, app 88f8a9c).
