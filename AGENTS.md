@@ -19,6 +19,7 @@ Read this file, then `CLAUDE.md` (project rules, layout, build — they apply to
 5. Build and test (Windows, in `tds-dev-app-worker`):
    `gradlew.bat :app:assembleTrainingDebug :FormBuilder:testDebugUnitTest :TDS:testDebugUnitTest :app:testTrainingDebugUnitTest`
 6. Device checks: **only the emulator** `emulator-5554` (AVD `PBS_Tablet`): `adb -s emulator-5554 ...`.
+   How to drive it (dumps, taps in device pixels, typing, reading the database): `../domain/topics/device-operation.md`.
 7. Write the result file `docs/delegated/NNN-<title>.result.md` (template in `docs/delegated/README.md`).
 8. Commit in each module first, then in the app repo (stage the module pointer). Then push the branches to
    `origin` (the local repos): `git push origin <branch>` in each module, then in the app repo.
