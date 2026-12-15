@@ -53,6 +53,6 @@ next phase.
 | `JsonSurvey` / `JsonSection` / `SectionType` / `EligibilityRule` / `IterationLabel`, parser + checks against the models | TDS `pk.gov.pbs.tds.survey` | 002 (Claude) |
 | `survey.json` with the 13 demo sections, test that checks it | app | 003 (worker) |
 | `JsonMetaManifest` (built at app start: the database needs the models), generic fragments per type, `JsonSectionsActivity` (file name + `FormContext` in the intent), dev app wiring | TDS, app | 004 (Claude) |
-| T80 check of every section, removal of the old Java maps / fragments / label files | app | 005 (Claude) |
+| T80 check of every section (done); ~~removal of the old Java maps / fragments / label files~~ cancelled: both ways stay, the demo button asks which to open | app | 005 (Claude) |
 
 Order: 001 and 002 in parallel → 003 (needs both) and 004 in parallel → 005.

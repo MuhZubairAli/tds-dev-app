@@ -29,6 +29,15 @@ The whole form is checked before the first question is built. A question that ca
 built (unknown type, missing variable, unreadable parameter or rule) refuses the form with an
 error that names the question. Nothing is skipped silently and no form is shown half-built.
 
+### A whole survey in one file
+
+All sections of an app can come from one file (`app/src/main/assets/survey.json` in the dev app): a list of
+sections, each with its type (`household`, `roster`, `member`, `iterativeMember`), model, optional member
+eligibility and iteration label, and its questions in the format below. The app returns
+`JsonMetaManifest.fromAsset(context, "survey.json")` as its manifest; one activity (`JsonSectionsActivity`) shows
+every section. Fields and rules: `docs/plans/JSON_SECTIONS.md` ("File format"); topic `docs/topics/json-sections.md`.
+The dev app keeps its Java sections too; "Open Demo Enumeration Form" asks which version to open.
+
 ## Variables and storage
 
 For the ERP app the database schema will be taken from the JSON itself (column names from
@@ -184,7 +193,5 @@ Left out on purpose until the rule language is decided:
   post-conditions of Java maps), state-change and answer listeners.
 - Combined validators (AND / OR).
 
-Not done yet:
-
-- Group inputs `KBI2x`, `KBI3x`, `BtnKBI`, `CKBI`, `CKBI_SPI`, `RatingBar`, the expenditure
-  inputs, rating questions and read-only data questions.
+All other input types can be written in JSON (task 001, 2026-12-16; `ButtonedKBI` stores its values, its buttons
+run no action).
