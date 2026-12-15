@@ -956,3 +956,9 @@ Switching: "Open Demo Enumeration Form" asks "JSON form (survey.json)" or "Java 
 builds that show the button); the choice is stored in the app's preferences `form_version`, so a section restored
 after a restart gets the same version. Framework hook (additive API): `CustomApplicationBase._getFormVersions()` /
 `_selectFormVersion(int)`; with fewer than two versions the button opens the form without asking.
+
+## 2026-12-16 — Integrity key (§5.2) and server-address code (11.29) deferred
+The ERP server does not check the rows' `integrityCheck`; it is checked on the device only. Moving the key out of the
+source (apps set it from `local.properties` via `TdsConfig`, the old key still accepted for stored rows and old
+backups) was planned and is deferred. The server-address unlock code is a temporary measure and will be removed in a
+future build, so it is not reworked now.

@@ -1163,6 +1163,8 @@ The commented line is cleartext to an internal IP; if anyone uncomments it for t
 
 ### 5.2 Hardcoded shared secret in a public repository
 
+**Status (2026-12-16): deferred by the user.** The server does not check `integrityCheck` (device only). Plan made (key from `local.properties` through `TdsConfig`, old key accepted for old rows and backups) but not done; see DECISIONS 2026-12-16.
+
 `module/utils/Utils/.../Constants.java:9`
 ```java
 public static final String INTEGRITY_CHECK_KEY = "<redacted: 14-character literal>";
@@ -1880,5 +1882,5 @@ answered on the emulator (training debug build) and the stored row read with `sq
 | 11.26 | S3 | `GroupInputDualKBI` creates its two keyboard inputs without the validator (only `hasAnswer()` checks that both are filled), so rules such as `natural:0:20` are not applied to its fields (noticed by the worker in task 001). When fixing it, also give the fields the stored values in `importAnswer` (see 11.27), otherwise resume breaks. | `GroupInputDualKBI` |
 | 11.27 | S2 | ~~A resumed `GroupInputDoubleDualKBI` came back empty.~~ **Fixed 2026-12-16:** `importAnswer` filled only `mAnswers`, not the four keyboard inputs that are shown and validated, so a stored G13 was asked again ("Unable to Proceed: Sub-Question 1") and resume stopped there; the empty fields then replaced the stored values (1,2,3,4 → NULL on the T80). Now `importAnswer` uses `setAnswer(i, …)` and returns false when nothing is stored; test `GroupInputDoubleDualKBITest`. | `GroupInputDoubleDualKBI` |
 | 11.28 | S4 | `FormContext` grows without limit: `UtilsDao.setFormContext` calls `replaceOrThrow` with an empty `aid`, so every section, member or iteration change inserts a new row (40 rows in one T80 session of 13 sections, many identical); readers only use the newest row of a household (`ORDER BY aid DESC LIMIT 1`). Options: update the household's latest row instead of inserting, or keep the log and prune old rows per household. | `UtilsDao.setFormContext`, `SectionFragment.persistFormContextOrWarn` |
-| 11.29 | S2 | **The server address can be changed with a fixed code.** Main menu → settings accepts a new Web API host when the code is `2247` (in the public source), the first 4 characters of MD5(host + `INTEGRITY_CHECK_KEY`) (also computable from the source), or empty in debug builds. Anyone holding a device can send its uploads to their own server; the address is forced to `http://` (cleartext). | `MainMenuActivity` (IP switch) |
+| 11.29 | S2 | **Deferred 2026-12-16 (user): temporary, the code is removed in a future build.** **The server address can be changed with a fixed code.** Main menu → settings accepts a new Web API host when the code is `2247` (in the public source), the first 4 characters of MD5(host + `INTEGRITY_CHECK_KEY`) (also computable from the source), or empty in debug builds. Anyone holding a device can send its uploads to their own server; the address is forced to `http://` (cleartext). | `MainMenuActivity` (IP switch) |
 | 11.30 | S4 | An empty password shows "Please enter password" on the username field (`etUsername.setError` instead of `etPassword`). | `LoginActivity:141` |
