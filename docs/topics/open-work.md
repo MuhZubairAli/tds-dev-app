@@ -10,7 +10,7 @@
 10.9 S4 small API issues. (10.1, 10.2, 10.4–10.6 fixed; 10.3 by design.)
 
 ## Findings not fixed (audit §11, Inputs test section)
- 11.7–11.12 S2 (AutoComplete resume, DoubleDualKBI validators, spinner placeholder accepted,
+ 11.8–11.12 S2 (DoubleDualKBI validators, spinner placeholder accepted,
 `SGExpenditureKBI4x` reverses digits, Checked with code label stores nothing, debug/release label difference) ·
 **11.22 S2 login screen ships a literal password in every build** · 11.13–11.18 S3 · 11.19–11.21, 11.23 S4.
 
@@ -30,3 +30,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
 - 2026-12-15: 4.7 fixed (location mode; passive at launch) *(T80)*; 4.8 by design, made explicit.
 - 2026-12-15: 3.10 fixed (3.11 was fixed 2026-11-12).
 - 2026-12-15: JSON `ShownWhen` for RadioChecked done; checked on the T80 (Trips "stay"); portal team to be told.
+- 2026-12-15: 11.7 fixed (AutoComplete resume) *(T80)*.
