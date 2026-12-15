@@ -8,3 +8,4 @@
 - 2026-12-15: status 11 = entry needs re-sync; a row is synced when `sid` (server insert id) is not null [modules]
 - 2026-12-15: location service passive at launch, active only when a screen needs it [open-work]
 - 2026-12-15: location (0,0) means "location not found"; consumers rely on it (no null, no other JSON) [open-work]
+- 2026-12-15: JSON RadioChecked per option: `ShownWhen` on sub-questions (option A) [open-work]

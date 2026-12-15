@@ -4,6 +4,20 @@ One entry per significant decision: what was decided, why, and what it affects. 
 
 ---
 
+## 2026-12-15 — JSON RadioChecked: each option its own sub-questions (`ShownWhen`)
+
+**Decision (user).** In JSON, a sub-question of a `RadioChecked` names the option codes it is shown
+for: `"ShownWhen": "2,3"`. Sub-questions with the same codes form the follow-up of those options
+(`option(...)` of the builder); an option no sub-question names shows nothing. All sub-questions
+or none have it; it cannot be combined with `CheckedWhen` (the older one-set form, still valid).
+Chosen over options carrying their own `subQuestions`: smaller change, existing forms stay valid.
+
+**Affects.** `docs/JSON_FORM_FORMAT.md`. The ERP portal team must be told (it generates the JSON);
+this is TDS's proposal for the versioned form contract (ROADMAP Phase 5). Checked: the columns of
+an option that is not chosen are stored NULL (the update writes every column of a fresh model).
+
+---
+
 ## 2026-12-15 — Location (0, 0) means "location not found"
 
 **Decision (user).** A location that could not be found is stored and sent as latitude 0,

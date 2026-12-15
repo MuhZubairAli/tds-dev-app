@@ -1,6 +1,6 @@
 # Plan (pinned 2026-12-01): GroupInputRadioChecked with sub-inputs per option
 
-**Status:** implemented 2026-12-01 (see DECISIONS 2026-12-01 "RadioChecked: sub-inputs per option"); open decisions taken as recommended. Kept for reference.
+**Status:** implemented 2026-12-01 (committed 2026-12-15); JSON `ShownWhen` added 2026-12-15 (DECISIONS) (see DECISIONS 2026-12-01 "RadioChecked: sub-inputs per option"); open decisions taken as recommended. Kept for reference.
 
 Earlier status: pinned, not started. Discussed 2026-12-01; decisions below still open. Re-check against
 the "answers as a tree" plan (`ANSWER_TREE.md`) before starting: that plan may replace the

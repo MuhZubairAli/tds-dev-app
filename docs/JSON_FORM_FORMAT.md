@@ -99,7 +99,30 @@ All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
 | `DI` | Date | |
 | `GridKBI` | Grid of keyboard inputs. The variables after the first are the cells; `questionOptions` are their labels, in the same order | `ColumnCount`, `InputType`, one `Filter` |
 | `Checked` | A check box that opens its `subQuestions` when checked | `subQuestions` |
-| `RadioChecked` | Radio buttons that open their `subQuestions` for certain answers | `questionOptions`, `ColumnCount`, `CheckedWhen`, `subQuestions` |
+| `RadioChecked` | Radio buttons that open sub-questions for certain answers: each option its own (`ShownWhen` on the sub-questions), or one set for some options (`CheckedWhen`) | `questionOptions`, `ColumnCount`, `CheckedWhen`, `subQuestions` |
+
+### Example: each option its own follow-up (`ShownWhen`)
+
+```json
+{
+  "questionVariables": ["g_stay"], "questionType": "GI",
+  "questionStatement": "Where did {:name} stay during the trip?",
+  "subQuestions": [{
+    "questionVariables": ["stay"], "questionType": "RadioChecked",
+    "questionOptions": ["Hotel", "With relatives", "Other"],
+    "validationRules": { "Validator": "required" },
+    "subQuestions": [
+      { "questionVariables": ["stay_cost"], "questionType": "KBI", "questionStatement": "Cost per night (rupees)",
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER", "ShownWhen": "1" } },
+      { "questionVariables": ["stay_relation"], "questionType": "KBI", "questionStatement": "How are they related?",
+        "questionParameters": { "ShownWhen": "2" } }
+    ]
+  }]
+}
+```
+
+Option 3 ("Other") has no follow-up. Stored: `stay` (the code), `stay_cost`, `stay_relation`; the
+columns of an option that is not chosen are stored empty. Used in the dev app (`assets/trips.json`).
 
 ## Parameters (`questionParameters`)
 
@@ -112,6 +135,7 @@ All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
 | `Specifiable` | `<option code>=<section>.<column>`, several separated by `;`: choosing that option asks for a text stored under that section and column. | `"14=s9.c2; 7=s9.c17"` |
 | `OptionStart` | Code of the first option. Default: 1. | `"0"` |
 | `CheckedWhen` | For `RadioChecked`: option codes, separated by commas, for which the sub-questions apply. Default: 1. | `"2"`, `"2,3"` |
+| `ShownWhen` | On a sub-question of a `RadioChecked`: the option codes, separated by commas, for which this sub-question is shown. Sub-questions with the same codes form the follow-up of those options; an option no sub-question names shows nothing. Give it to every sub-question or to none; not together with `CheckedWhen`. | `"1"`, `"2,3"` |
 | `DatumIdentifier` | A JSON object as text, with a `key`, or a `section` and a `column` (single or double quotes), or just the key. | `"{'key':'country'}"`, `"{'section':'test', 'column':'hobbies'}"`, `"country"` |
 | `Critical` | `"true"` marks the question as critical. | `"true"` |
 

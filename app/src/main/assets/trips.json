@@ -99,6 +99,62 @@
   },
   {
     "questionVariables": [
+      "g_stay"
+    ],
+    "questionType": "GI",
+    "questionStatement": "Where did {:name} stay during the trip?",
+    "subQuestions": [
+      {
+        "questionVariables": [
+          "stay"
+        ],
+        "questionType": "RadioChecked",
+        "questionOptions": [
+          "Hotel",
+          "With relatives",
+          "Other"
+        ],
+        "questionParameters": {
+          "ColumnCount": "SINGLE"
+        },
+        "validationRules": {
+          "Validator": "required"
+        },
+        "subQuestions": [
+          {
+            "questionVariables": [
+              "stay_cost"
+            ],
+            "questionType": "KBI",
+            "questionStatement": "Cost per night (rupees)",
+            "questionParameters": {
+              "InputType": "TYPE_CLASS_NUMBER",
+              "ShownWhen": "1"
+            },
+            "validationRules": {
+              "Validator": "required"
+            }
+          },
+          {
+            "questionVariables": [
+              "stay_relation"
+            ],
+            "questionType": "KBI",
+            "questionStatement": "How are they related?",
+            "questionParameters": {
+              "InputType": "TYPE_CLASS_TEXT",
+              "ShownWhen": "2"
+            },
+            "validationRules": {
+              "Validator": "required"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "questionVariables": [
       "satisfaction"
     ],
     "questionType": "RBI",

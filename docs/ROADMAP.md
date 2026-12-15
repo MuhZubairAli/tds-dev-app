@@ -141,3 +141,4 @@ Order matters — root causes first (audit §2):
 | 2026-12-15 | §4.7 | LocationService always gets its mode; Splash and Login start PASSIVE (user: saves battery). T80: passive request after launch, gps after "Start Listing" |
 | 2026-12-15 | §4.8 | (0, 0) = "location not found" (user): marker named (`ILocationChangeCallback.notFound()`, `onLocationUnavailable()`), output unchanged; DECISIONS. Build only (login timeout not reachable in training mode) |
 | 2026-12-15 | §3.10 | AND / OR parts of validators are checked; `OptionalValidator` checks its rule with its parts; error messages name the failed part. 7 tests. Unused by every form so far, so no stored data was affected |
+| 2026-12-15 | (JSON) | `RadioChecked` sub-questions per option in JSON: `ShownWhen` (5 tests `JsonRadioCheckedBranchesTest`); dev app Trips gets "Where did … stay?" (`MemberTrip` version 3: `stay`, `stay_cost`, `stay_relation`). Builds; device check pending (T80 disconnected) |

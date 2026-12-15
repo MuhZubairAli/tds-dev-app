@@ -15,7 +15,7 @@ import pk.gov.pbs.tds.CustomApplicationBase;
 
 /** Trips made by a member (several rows per member). Field names match {@code MemberTripMap}. */
 // version bumped when columns were added (onUpgrade recreates the tables)
-@Table(name = "MemberTrip", version = 2)
+@Table(name = "MemberTrip", version = 3) // 3: stay, stay_cost, stay_relation (2026-12-15)
 public class MemberTrip extends QuaternaryModel {
     @NotNull
     @Expose
@@ -65,6 +65,15 @@ public class MemberTrip extends QuaternaryModel {
 
     @Expose
     public Integer satisfaction;
+
+    @Expose
+    public Integer stay;
+
+    @Expose
+    public Integer stay_cost;
+
+    @Expose
+    public String stay_relation;
 
     public MemberTrip() {
         super();
