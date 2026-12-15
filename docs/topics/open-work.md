@@ -6,8 +6,7 @@
 - `app/.../MemberHealthFragment.java`: two unused imports, uncommitted (the user's unfinished work?).
 
 ## Findings not fixed (audit §10, DUS test campaign)
-10.2 S2 "Start Listing" crashes (`BlockBoundary` table
-missing) · 10.4 S3 Enter selects a section tab · 10.5 S3
+10.4 S3 Enter selects a section tab · 10.5 S3
 `GroupInputChecked.getAnswers` NPE · 10.6 S3 deleted members kept by `filterHouseholdMembers` · 10.7 S3 changed answer does
 not re-check later questions (design) · 10.8 S4 specify dialog accepts anything · 10.9 S4 small API issues.
 
@@ -26,3 +25,4 @@ design cleanup, JSON form engine, docs) — `docs/ROADMAP.md`.
   resume header fix, radio single answer and the app Inputs section committed (FormBuilder dfef57b..9e075ef, app 88f8a9c).
 - 2026-12-15: 10.1 fixed (TDS 8a8485b) and checked on the T80 *(tested)*.
 - 2026-12-15: 10.3 closed as by design (enumerators work section by section).
+- 2026-12-15: 10.2 fixed (BlockBoundary is a framework model) *(tested on the T80)*.
