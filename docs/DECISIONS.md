@@ -952,3 +952,7 @@ The activity classes themselves were not changed beyond the interface switch.
 The demo app keeps its Java sections (`MetaManifest`, maps, fragments, label files) next to `survey.json`; only the
 JSON file is active (`CustomApplication`). Apps will be built both ways, so neither is removed (task 005 step 2
 cancelled). Keep both versions of a demo section equal when one changes (`SurveyJsonTest` checks order and models).
+Switching: "Open Demo Enumeration Form" asks "JSON form (survey.json)" or "Java form (classes)" each time (all
+builds that show the button); the choice is stored in the app's preferences `form_version`, so a section restored
+after a restart gets the same version. Framework hook (additive API): `CustomApplicationBase._getFormVersions()` /
+`_selectFormVersion(int)`; with fewer than two versions the button opens the form without asking.

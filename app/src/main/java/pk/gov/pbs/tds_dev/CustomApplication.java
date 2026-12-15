@@ -1,5 +1,7 @@
 package pk.gov.pbs.tds_dev;
 
+import android.content.SharedPreferences;
+
 import androidx.annotation.NonNull;
 
 import java.io.IOException;
@@ -14,7 +16,14 @@ public class CustomApplication extends CustomApplicationBase {
     /** The survey file in assets that describes every section (docs/plans/JSON_SECTIONS.md). */
     static final String SURVEY_ASSET = "survey.json";
 
-    private JsonMetaManifest mManifest;
+    /** Versions of the demo form; the index is stored (see {@link #_selectFormVersion(int)}). */
+    private static final String[] FORM_VERSIONS = {"JSON form (survey.json)", "Java form (classes)"};
+    private static final int FORM_VERSION_JSON = 0;
+    private static final int FORM_VERSION_JAVA = 1;
+    private static final String PREFERENCES = "form_version";
+    private static final String KEY_FORM_VERSION = "version";
+
+    private JsonMetaManifest mJsonManifest;
 
     @Override
     public void onCreate() {
@@ -23,17 +32,41 @@ public class CustomApplication extends CustomApplicationBase {
         AllInputsCodes.ensureLoaded(this);
     }
 
-    /** Read once; a broken survey file stops the app at start with every problem listed. */
+    /** The version chosen at "Open Demo Enumeration Form" (JSON until one is chosen). */
     @Override
-    protected synchronized MetaManifestBase _getMetaManifest() {
-        if (mManifest == null) {
+    protected MetaManifestBase _getMetaManifest() {
+        if (formVersions().getInt(KEY_FORM_VERSION, FORM_VERSION_JSON) == FORM_VERSION_JAVA) {
+            return MetaManifest.getInstance();
+        }
+        return jsonManifest();
+    }
+
+    @NonNull
+    @Override
+    protected String[] _getFormVersions() {
+        return FORM_VERSIONS.clone();
+    }
+
+    /** Stored, so a section that Android restores after a restart of the app gets the same version. */
+    @Override
+    protected void _selectFormVersion(int index) {
+        formVersions().edit().putInt(KEY_FORM_VERSION, index).apply();
+    }
+
+    private SharedPreferences formVersions() {
+        return getSharedPreferences(PREFERENCES, MODE_PRIVATE);
+    }
+
+    /** Read once; a broken survey file stops the app with every problem listed. */
+    private synchronized JsonMetaManifest jsonManifest() {
+        if (mJsonManifest == null) {
             try {
-                mManifest = JsonMetaManifest.fromAsset(this, SURVEY_ASSET);
+                mJsonManifest = JsonMetaManifest.fromAsset(this, SURVEY_ASSET);
             } catch (IOException e) {
                 throw new IllegalStateException("Cannot read the survey file " + SURVEY_ASSET, e);
             }
         }
-        return mManifest;
+        return mJsonManifest;
     }
 
     @NonNull
