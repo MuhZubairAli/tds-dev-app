@@ -1,0 +1,17 @@
+# modules — the six TDS modules
+
+**Summary:** Utils → DatabaseSchemaGenerator → Database → FormBuilder / GeoMap → TDS → app (a lower module never
+depends on a higher one). Each module is a git submodule (public GitHub, PakistanBureauOfStatistics/TDS-*). Layout and
+packages: `CLAUDE.md`.
+
+- FormBuilder: inputs (singular and group), validators, section fragments, `QuestionnaireMap`, `ResumeRule`, answers tree
+  (`answers.Answer` / `Answers`, 2026-12-01), RadioChecked per-option branches (`docs/plans/RADIO_CHECKED_PER_OPTION.md`).
+- Database: reflection-based ORM; Room vs custom ORM is a Phase 4 decision.
+- GeoMap: osmdroid; offline map archives, else OpenStreetMap online tiles (Mapbox removed 2026-12-15) *(built)*.
+- TDS: activities (login, main menu, listing, sections, sync); `JsonBasedQuestionnaireMap` reads `docs/JSON_FORM_FORMAT.md`.
+
+## Open
+- Public API per module (Phase 4); Gradle config unification (Phase 0, set aside).
+
+## History
+- 2026-12-15: created.

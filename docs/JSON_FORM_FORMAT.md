@@ -1,0 +1,140 @@
+# JSON form format (FormBuilder)
+
+How a section's questions are written in JSON and built by
+`pk.gov.pbs.formbuilder.core.JsonBasedQuestionnaireMap`.
+
+**Status:** this is our own working format, used while the app is being built. It is not
+final and will change as functionality is added. The goal for now is to render a received
+JSON form, create the survey database, store the answers and sync them. The rule language
+and its terms (conditions such as "ask if", "jump to" and others) will be decided in a later
+phase, once the app is stable and tested; until then only the simple validators of the
+`validator` package and simple jumps from question to question are supported.
+
+Examples:
+
+- `assets/sample_json_form.json`: the reference form (one question of each basic type and a
+  group question). A copy is in FormBuilder's `src/test/resources`; `SampleJsonFormTest`
+  checks that every question, parameter and rule in it can be read.
+- `tds-dev-app/app/src/main/assets/trips.json`: the Trips section of the demo app, which
+  runs from this file.
+
+## Use
+
+```java
+QuestionnaireMap map = new JsonBasedQuestionnaireMap(json);                      // JSON text
+QuestionnaireMap map = JsonBasedQuestionnaireMap.fromAsset(context, "trips.json"); // assets file
+```
+
+The whole form is checked before the first question is built. A question that cannot be
+built (unknown type, missing variable, unreadable parameter or rule) refuses the form with an
+error that names the question. Nothing is skipped silently and no form is shown half-built.
+
+## Variables and storage
+
+For the ERP app the database schema will be taken from the JSON itself (column names from
+the variables, column types from the question types); that is still to be built. Today
+answers are stored in a model class, by variable name, so the model needs these fields:
+
+- one field per question, named like its first variable;
+- `CBI`: one field per check box, `<variable><code>` (`subject1`, `subject2`, ...), not one
+  field for the question;
+- `Annex`: `<variable>` for the code and `<variable>_desc` for the text;
+- a specifiable option: `__<variable>` for the specified text;
+- a variable must be usable as a Java field name. `class` in the sample form is a reserved
+  word in Java, so that question cannot be stored in a model class as it is.
+
+## A question
+
+The form is a JSON array of questions.
+
+| Field | Meaning |
+|---|---|
+| `questionVariables` | Array of text. The first is the index of the question (and the model field). Required. |
+| `questionType` | See the tables below; case does not matter. Required. |
+| `questionStatement` | The question text. May contain placeholders such as `{:name}`. |
+| `questionHintStatement` | Hint text. Optional. |
+| `questionOptions` | Array of option labels, for option questions. Codes count up from 1 (or `OptionStart`). |
+| `questionParameters` | Object, text to text. See "Parameters". Keys are matched without regard to case. |
+| `validationRules` | Object, text to text. Key `Validator`. See "Validation rules". |
+| `subQuestions` | Array of questions: the parts of a `GI`, `Checked` or `RadioChecked`. |
+
+```json
+{
+  "questionVariables": ["purpose"],
+  "questionType": "RBI",
+  "questionStatement": "What was the main purpose of the trip?",
+  "questionOptions": ["Visiting family", "Work", "Health", "Other"],
+  "questionParameters": { "ColumnCount": "NONE", "Jumps": "4:satisfaction" },
+  "validationRules": { "Validator": "required" }
+}
+```
+
+## Question types
+
+| Type | Question | Uses |
+|---|---|---|
+| `Header` | A heading between questions | `questionStatement` |
+| `KBI` | Keyboard input | `InputType`, `Filter` |
+| `RBI` | Radio buttons (one answer) | `questionOptions`, `ColumnCount`, `Specifiable`, `OptionStart` |
+| `CBI` | Check boxes (several answers); each box is its own variable `<index><code>` | `questionOptions`, `ColumnCount`, `Specifiable`, `OptionStart` |
+| `SPI` | Spinner (drop-down list) | `questionOptions`, `OptionStart` |
+| `MSI` | Spinner listing the household members | |
+| `Annex` (or `AI`) | Search in a code list | `DatumIdentifier` |
+| `ACKBI` | Keyboard input with suggestions | `DatumIdentifier` |
+| `DI` | Date (day, month, year) | |
+| `GI` | Group question | `subQuestions` |
+
+All of them take `Validator`, `Jumps` and `Critical`, except `Header`.
+
+## Parts of a group question (`subQuestions`)
+
+| Type | Part | Uses |
+|---|---|---|
+| `KBI` | Keyboard input | `InputType`, one `Filter` |
+| `RBI` | Radio buttons | `questionOptions`, `ColumnCount`, `Specifiable`, `OptionStart` |
+| `CBI` | Check boxes | `questionOptions`, `ColumnCount`, `Specifiable`, `OptionStart` |
+| `SPI` | Spinner | `questionOptions` |
+| `Annex` (or `AI`) | Search in a code list | `DatumIdentifier` with a key |
+| `ACKBI` | Keyboard input with suggestions | `DatumIdentifier` |
+| `DI` | Date | |
+| `GridKBI` | Grid of keyboard inputs. The variables after the first are the cells; `questionOptions` are their labels, in the same order | `ColumnCount`, `InputType`, one `Filter` |
+| `Checked` | A check box that opens its `subQuestions` when checked | `subQuestions` |
+| `RadioChecked` | Radio buttons that open their `subQuestions` for certain answers | `questionOptions`, `ColumnCount`, `CheckedWhen`, `subQuestions` |
+
+## Parameters (`questionParameters`)
+
+| Key | Value | Example |
+|---|---|---|
+| `InputType` | `android.text.InputType` constants, joined with `\|`. Default: text. | `"TYPE_CLASS_NUMBER"`, `"TYPE_CLASS_TEXT\|TYPE_TEXT_FLAG_CAP_WORDS"` |
+| `ColumnCount` | `SINGLE`, `DOUBLE`, `TRIPLE`, `QUADRUPLE`, `QUINTUPLE` or `1`-`5`. Default: `DOUBLE`. `NONE` shows the options of an `RBI` / `CBI` question as a plain list. | `"TRIPLE"` |
+| `Filter` | Keyboard filters by name, several separated by `;`: `DecimalNumber:<places>`, `MultiDecimalNumber`, `IntegersWithChars:<chars>`, `DecimalsWithChars:<chars>`, `AlphaNumericWithChars:<chars>`, `AlphabetsWithChars:<chars>`, `EasyEmail`. The characters after the colon are allowed in addition; a space counts. | `"DecimalNumber:2"`, `"AlphabetsWithChars: .-"` |
+| `Jumps` | `<answer>:<question>`, several separated by `;`. `<from>-<to>:<question>` for a range of answers, `<answer>:END` to end the section. Without a `Validator` the answer becomes optional. | `"2:c4; 1-8:c23; 9:END"` |
+| `Specifiable` | `<option code>=<section>.<column>`, several separated by `;`: choosing that option asks for a text stored under that section and column. | `"14=s9.c2; 7=s9.c17"` |
+| `OptionStart` | Code of the first option. Default: 1. | `"0"` |
+| `CheckedWhen` | For `RadioChecked`: option codes, separated by commas, for which the sub-questions apply. Default: 1. | `"2"`, `"2,3"` |
+| `DatumIdentifier` | A JSON object as text, with a `key`, or a `section` and a `column` (single or double quotes), or just the key. | `"{'key':'country'}"`, `"{'section':'test', 'column':'hobbies'}"`, `"country"` |
+| `Critical` | `"true"` marks the question as critical. | `"true"` |
+
+## Validation rules (`validationRules`)
+
+`"Validator"`: one of
+
+`required`, `optional`, `length:N`, `email`, `greaterThan:V`, `lessThan:V`, `between:MIN:MAX`,
+`match:V`, `equal:V`, `mobile`, `phone`, `landline`, `natural`, `natural:MAX`,
+`natural:MIN:MAX`, `positive`.
+
+`optional@RULE` means: the answer may be left empty, but a given answer must pass `RULE`
+(for example `optional@between:1:5`). An unknown rule is an error.
+
+## Not supported in JSON
+
+Left out on purpose until the rule language is decided:
+
+- Conditions between questions other than simple jumps (the `setConditions` pre- and
+  post-conditions of Java maps), state-change and answer listeners.
+- Combined validators (AND / OR).
+
+Not done yet:
+
+- Group inputs `KBI2x`, `KBI3x`, `BtnKBI`, `CKBI`, `CKBI_SPI`, `RatingBar`, the expenditure
+  inputs, rating questions and read-only data questions.
