@@ -1,0 +1,486 @@
+[
+  {
+    "questionVariables": ["hSingular"],
+    "questionType": "Header",
+    "questionStatement": "Singular inputs"
+  },
+  {
+    "questionVariables": ["kbi"],
+    "questionType": "KBI",
+    "questionStatement": "(S1) KeyboardInput: what is your name?",
+    "questionHintStatement": "Any text",
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["rbi"],
+    "questionType": "RBI",
+    "questionStatement": "(S2) RadioInput, option 4 is a SpecifiableRadioInput: how do you travel to work?",
+    "questionOptions": ["Walk", "Bus", "Car", "Other (specify)"],
+    "questionParameters": { "Specifiable": "4=inputs.rbi" },
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["cbi"],
+    "questionType": "CBI",
+    "questionStatement": "(S3) CheckInput, box 4 is a SpecifiableCheckInput: which devices do you own?",
+    "questionOptions": ["Mobile phone", "Computer", "Television", "Other (specify)"],
+    "questionParameters": { "ColumnCount": "DOUBLE", "Specifiable": "4=inputs.cbi" },
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["spi"],
+    "questionType": "SPI",
+    "questionStatement": "(S4) SpinnerInput: which season do you like most?",
+    "questionOptions": ["Spring", "Summer", "Autumn", "Winter"],
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["member"],
+    "questionType": "MSI",
+    "questionStatement": "(S5) HouseholdMembersSpinnerInput: who answers the questions?",
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["annex"],
+    "questionType": "Annex",
+    "questionStatement": "(S6) AnnexInput: what is your favourite colour? (code list)",
+    "questionParameters": { "DatumIdentifier": "tds_dev_colors" },
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["ackbi"],
+    "questionType": "ACKBI",
+    "questionStatement": "(S7) AutoCompleteKeyboardInput: which city were you born in? (earlier answers are suggested)",
+    "questionParameters": { "DatumIdentifier": "{\"section\":\"inputs\",\"column\":\"ackbi\"}" },
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["date"],
+    "questionType": "DI",
+    "questionStatement": "(S8) DateInput: what is your date of birth?",
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["rating", "rating1"],
+    "questionType": "RatingBar",
+    "questionStatement": "(S9) RatingBarInput: how satisfied are you with your house?",
+    "questionOptions": ["Very poor", "Poor", "Average", "Good", "Excellent"],
+    "questionParameters": { "RatingLabel": "Satisfaction" },
+    "validationRules": { "Validator": "required" }
+  },
+  {
+    "questionVariables": ["hGroup"],
+    "questionType": "Header",
+    "questionStatement": "Group inputs"
+  },
+  {
+    "questionVariables": ["g1"],
+    "questionType": "GI",
+    "questionStatement": "(G1) GroupInputKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gKbi"],
+        "questionType": "KBI",
+        "questionStatement": "What is your father's name?",
+        "questionHintStatement": "Any text",
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g2"],
+    "questionType": "GI",
+    "questionStatement": "(G2) GroupInputRBI, option 4 specifiable",
+    "subQuestions": [
+      {
+        "questionVariables": ["gRbi"],
+        "questionType": "RBI",
+        "questionStatement": "Main source of drinking water",
+        "questionOptions": ["Tap", "Hand pump", "Well", "Other (specify)"],
+        "questionParameters": { "ColumnCount": "DOUBLE", "Specifiable": "4=inputs.gRbi" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g3"],
+    "questionType": "GI",
+    "questionStatement": "(G3) GroupInputCBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gCbi"],
+        "questionType": "CBI",
+        "questionStatement": "Which meals did you eat yesterday?",
+        "questionOptions": ["Breakfast", "Lunch", "Dinner"],
+        "questionParameters": { "ColumnCount": "TRIPLE" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g4"],
+    "questionType": "GI",
+    "questionStatement": "(G4) GroupInputSPI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gSpi"],
+        "questionType": "SPI",
+        "questionStatement": "Province",
+        "questionOptions": ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan"],
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g5"],
+    "questionType": "GI",
+    "questionStatement": "(G5) GroupInputSPI3x",
+    "subQuestions": [
+      {
+        "questionVariables": ["gSpi3"],
+        "questionType": "SPI3x",
+        "questionStatement": "Rank your three favourite fruits",
+        "subQuestions": [
+          {
+            "questionVariables": ["gSpi3a"],
+            "questionType": "SPI",
+            "questionStatement": "First",
+            "questionOptions": ["Mango", "Apple", "Banana"]
+          },
+          {
+            "questionVariables": ["gSpi3b"],
+            "questionType": "SPI",
+            "questionStatement": "Second",
+            "questionOptions": ["Mango", "Apple", "Banana"]
+          },
+          {
+            "questionVariables": ["gSpi3c"],
+            "questionType": "SPI",
+            "questionStatement": "Third",
+            "questionOptions": ["Mango", "Apple", "Banana"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g6"],
+    "questionType": "GI",
+    "questionStatement": "(G6) GroupInputDate",
+    "subQuestions": [
+      {
+        "questionVariables": ["gDate"],
+        "questionType": "DI",
+        "questionStatement": "Date of the interview",
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g7"],
+    "questionType": "GI",
+    "questionStatement": "(G7) GroupInputAnnex",
+    "subQuestions": [
+      {
+        "questionVariables": ["gAnnex"],
+        "questionType": "Annex",
+        "questionStatement": "Colour of the main door (code list)",
+        "questionParameters": { "DatumIdentifier": "tds_dev_colors" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g8"],
+    "questionType": "GI",
+    "questionStatement": "(G8) GroupInputAutoCompleteKeyboard",
+    "subQuestions": [
+      {
+        "questionVariables": ["gAckbi"],
+        "questionType": "ACKBI",
+        "questionStatement": "Name of your school (earlier answers are suggested)",
+        "questionParameters": { "DatumIdentifier": "{\"section\":\"inputs\",\"column\":\"gAckbi\"}" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g9"],
+    "questionType": "GI",
+    "questionStatement": "(G9) GroupInputButtonedKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gBtnKbi"],
+        "questionType": "ButtonedKBI",
+        "questionStatement": "Monthly rent (the button writes 98, don't know)",
+        "questionHintStatement": "Rupees",
+        "questionOptions": ["Don't know"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER", "ButtonValues": "98" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g10"],
+    "questionType": "GI",
+    "questionStatement": "(G10) GroupInputCheckedKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gCkbi"],
+        "questionType": "CheckedKBI",
+        "questionStatement": "Owns a motorcycle; how many?",
+        "questionHintStatement": "Number",
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g11"],
+    "questionType": "GI",
+    "questionStatement": "(G11) GroupInputCheckedKBI_SPI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gCkbiSpi"],
+        "questionType": "CheckedKBI_SPI",
+        "questionStatement": "Owns livestock; how many, and which kind?",
+        "questionHintStatement": "Number",
+        "questionOptions": ["Cows", "Goats", "Buffaloes"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g12"],
+    "questionType": "GI",
+    "questionStatement": "(G12) GroupInputDualKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gDual"],
+        "questionType": "DualKBI",
+        "questionStatement": "Members of the household",
+        "questionOptions": ["Males", "Females"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g13"],
+    "questionType": "GI",
+    "questionStatement": "(G13) GroupInputDoubleDualKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gDDual"],
+        "questionType": "DoubleDualKBI",
+        "questionStatement": "Children at school",
+        "questionOptions": ["Boys", "Girls"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER", "SubLabels": "Primary|Secondary" },
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g14"],
+    "questionType": "GI",
+    "questionStatement": "(G14) GroupInputKBI2x",
+    "subQuestions": [
+      {
+        "questionVariables": ["gKbi2x"],
+        "questionType": "KBI2x",
+        "questionStatement": "Time of the interview",
+        "questionOptions": ["Hours", "Minutes"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g15"],
+    "questionType": "GI",
+    "questionStatement": "(G15) GroupInputKBI3x",
+    "subQuestions": [
+      {
+        "questionVariables": ["gKbi3x"],
+        "questionType": "KBI3x",
+        "questionStatement": "Size of the plot",
+        "questionOptions": ["Acres", "Kanals", "Marlas"],
+        "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g16"],
+    "questionType": "GI",
+    "questionStatement": "(G16) GroupInputRatingBar",
+    "subQuestions": [
+      {
+        "questionVariables": ["gRating"],
+        "questionType": "RatingBar",
+        "questionStatement": "How safe is your neighbourhood?",
+        "questionOptions": ["Unsafe", "Fairly safe", "Safe"],
+        "validationRules": { "Validator": "required" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g17"],
+    "questionType": "GI",
+    "questionStatement": "(G17) GroupInputChecked",
+    "subQuestions": [
+      {
+        "questionVariables": ["gChecked"],
+        "questionType": "Checked",
+        "questionStatement": "Has a bank account",
+        "subQuestions": [
+          {
+            "questionVariables": ["gCheckedQty"],
+            "questionType": "KBI",
+            "questionStatement": "How many accounts?",
+            "questionParameters": { "InputType": "TYPE_CLASS_NUMBER" },
+            "validationRules": { "Validator": "required" }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g18"],
+    "questionType": "GI",
+    "questionStatement": "(G18) GroupInputRadioChecked, sub-inputs per option",
+    "subQuestions": [
+      {
+        "questionVariables": ["gRadioChecked"],
+        "questionType": "RadioChecked",
+        "questionStatement": "Did anyone in the household fall ill last month?",
+        "questionOptions": ["Yes", "No, nobody fell ill", "Don't know", "Refused"],
+        "questionParameters": { "ColumnCount": "DOUBLE" },
+        "validationRules": { "Validator": "required" },
+        "subQuestions": [
+          {
+            "questionVariables": ["gRadioCheckedQty"],
+            "questionType": "KBI",
+            "questionStatement": "(Option 1) How many members?",
+            "questionParameters": { "InputType": "TYPE_CLASS_NUMBER", "ShownWhen": "1" },
+            "validationRules": { "Validator": "required" }
+          },
+          {
+            "questionVariables": ["gRadioCheckedCare"],
+            "questionType": "RBI",
+            "questionStatement": "(Option 1) Did they see a doctor?",
+            "questionOptions": ["Yes", "No"],
+            "questionParameters": { "ColumnCount": "DOUBLE", "ShownWhen": "1" },
+            "validationRules": { "Validator": "required" }
+          },
+          {
+            "questionVariables": ["gRadioCheckedWhy"],
+            "questionType": "KBI",
+            "questionStatement": "(Options 2 and 3) Any remarks?",
+            "questionParameters": { "ShownWhen": "2,3" },
+            "validationRules": { "Validator": "required" }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g19"],
+    "questionType": "GI",
+    "questionStatement": "(G19) GroupInputChecked with SGExpenditureKBI4x",
+    "subQuestions": [
+      {
+        "questionVariables": ["gExp4"],
+        "questionType": "ExpenditureKBI4x",
+        "questionStatement": "Wheat flour",
+        "questionOptions": ["kg", "Rs", "kg", "Rs"],
+        "questionParameters": {
+          "InputType": "TYPE_CLASS_NUMBER",
+          "Titles": "Paid quantity|Paid value|Unpaid quantity|Unpaid value"
+        }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g20"],
+    "questionType": "GI",
+    "questionStatement": "(G20) GroupInputChecked with SGExpenditureKBI8x",
+    "subQuestions": [
+      {
+        "questionVariables": ["gExp8"],
+        "questionType": "ExpenditureKBI8x",
+        "questionStatement": "Rice",
+        "questionOptions": ["Quantity", "Value", "Quantity", "Value", "Quantity", "Value", "Quantity", "Value"],
+        "questionParameters": {
+          "InputType": "TYPE_CLASS_NUMBER",
+          "Titles": "Purchased|Own produce|Gifts"
+        }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g21"],
+    "questionType": "GI",
+    "questionStatement": "(G21) GroupInputGridKBI",
+    "subQuestions": [
+      {
+        "questionVariables": ["gGrid", "gGrid1", "gGrid2", "gGrid3", "gGrid4"],
+        "questionType": "GridKBI",
+        "questionStatement": "Rooms by use",
+        "questionOptions": ["Bedrooms", "Kitchens", "Bathrooms", "Other rooms"],
+        "questionParameters": { "ColumnCount": "DOUBLE", "InputType": "TYPE_CLASS_NUMBER" }
+      }
+    ]
+  },
+  {
+    "questionVariables": ["g22"],
+    "questionType": "GI",
+    "questionStatement": "(G22) GroupInputSection",
+    "subQuestions": [
+      {
+        "questionVariables": ["gSection"],
+        "questionType": "Section",
+        "questionStatement": "Head of the household",
+        "subQuestions": [
+          {
+            "questionVariables": ["gSectionName"],
+            "questionType": "KBI",
+            "questionStatement": "Name",
+            "validationRules": { "Validator": "required" }
+          },
+          {
+            "questionVariables": ["gSectionSex"],
+            "questionType": "RBI",
+            "questionStatement": "Sex",
+            "questionOptions": ["Male", "Female"],
+            "questionParameters": { "ColumnCount": "DOUBLE" },
+            "validationRules": { "Validator": "required" }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "questionVariables": ["hNoAnswer"],
+    "questionType": "Header",
+    "questionStatement": "Inputs that collect no answer"
+  },
+  {
+    "questionVariables": ["data"],
+    "questionType": "Data",
+    "questionStatement": "(S10) DataInput: value shown, not asked",
+    "questionOptions": ["One", "Two"],
+    "questionParameters": { "Value": "2" }
+  },
+  {
+    "questionVariables": ["g23"],
+    "questionType": "GI",
+    "questionStatement": "(G23) GroupInputGridData",
+    "subQuestions": [
+      {
+        "questionVariables": ["gGridData", "gGridDataA", "gGridDataB"],
+        "questionType": "GridData",
+        "questionStatement": "Values shown, not asked",
+        "questionOptions": ["Value A", "Value B"],
+        "questionParameters": { "ColumnCount": "DOUBLE", "Values": "2|2" }
+      }
+    ]
+  }
+]
